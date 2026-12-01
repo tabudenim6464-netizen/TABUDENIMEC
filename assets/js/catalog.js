@@ -86,27 +86,10 @@ window.TABU_CATALOG = (function () {
       variants: [['Azul marino', 'columbia-azul-marino'], ['Blanco', 'columbia-blanco'], ['Negro', 'columbia-negro'], ['Gris grafito', 'columbia-gris-grafito'],
         ['Verde oliva', 'columbia-verde-oliva'], ['Beige arena', 'columbia-beige-arena']] },
     { id: 'lino-luxury', cat: 'camisas', name: 'Camisa de lino Luxury clásico', line: 'Colección luxury · Lino', price: 38, sizes: SHIRT,
-      desc: 'Camisa de lino de estilo clásico y elegante, ideal para combinar con jeans, pantalón casual o bermudas.',
+      desc: 'Camisa de lino de estilo clásico y elegante, ideal para combinar con jeans o pantalón casual.',
       feats: ['Lino', 'Manga larga', 'Corte clásico'],
       variants: [['Blanco', 'lino-blanco-vista-completa'], ['Blanco', 'lino-blanco-detalle-detalle', 'detalle'], ['Negro', 'lino-negro'], ['Verde oliva', 'lino-verde-oliva'], ['Celeste claro', 'lino-celeste-claro']] },
 
-    /* ---------- Referencias anteriores ---------- */
-    { id: 'lino-corta', cat: 'camisas', name: 'Camisa de lino manga corta', line: 'The linen edit', price: 35, sizes: SHIRT, contain: true,
-      desc: 'Camisa de manga corta en lino con textura natural. Fresca, ligera y fácil de combinar con pantalón claro o denim.',
-      feats: ['Manga corta', 'Lino texturizado', 'Corte regular'],
-      variants: [['Beige', 'camisa-lino-beige'], ['Camel claro', 'camisa-lino-camel']] },
-    { id: 'vestir', cat: 'camisas', name: 'Camisa de vestir', line: 'Tailored essentials', price: null, sizes: SHIRT, contain: true,
-      desc: 'Camisa de manga larga para la oficina o la noche. Un básico que eleva cualquier look formal o smart-casual.',
-      feats: ['Manga larga', 'Cuello clásico', 'Puño con botón'],
-      variants: [['Azul marino', 'camisa-vestir-azul-marino'], ['Celeste', 'camisa-vestir-celeste'], ['Vinotinto', 'camisa-vestir-vinotinto'], ['Rosa pastel', 'camisa-vestir-rosa']] },
-    { id: 'jean-premium', cat: 'jeans', name: 'Jean premium', line: 'Denim essentials', price: null, sizes: R(30, 40),
-      desc: 'Jean de caída relajada y bota ligeramente recogida. Un básico que eleva cada outfit.',
-      feats: ['Denim premium', 'Corte relajado', '5 bolsillos'],
-      variants: [['Azul', 'jean-azul'], ['Gris', 'jean-gris'], ['Gris carbón', 'jean-carbon'], ['Mocha', 'pantalon-mocha']] },
-    { id: 'bermuda-cargo', cat: 'bermudas', name: 'Bermuda cargo táctica', line: 'Utility edit', price: 30, sizes: R(30, 38), contain: true,
-      desc: 'Bermuda cargo en tela táctica antifluido, cómoda y resistente para el día a día o el viaje.',
-      feats: ['Antifluido', 'Bolsillos cargo', 'Corte regular'],
-      variants: [['Negro', 'bermuda-cargo-negra'], ['Azul marino', 'bermuda-cargo-azul-marino'], ['Oliva', 'bermuda-cargo-oliva'], ['Azul petróleo', 'bermuda-cargo-petroleo']] }
   ];
 
   P.forEach(function (p) {
@@ -117,6 +100,6 @@ window.TABU_CATALOG = (function () {
 
   return {
     products: P,
-    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['jeans', 'Jeans'], ['camisas', 'Camisas'], ['bermudas', 'Bermudas']]
+    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['jeans', 'Jeans'], ['camisas', 'Camisas']]
   };
 })();
