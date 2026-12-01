@@ -3,23 +3,23 @@
 Landing y catálogo de moda masculina con pedidos por WhatsApp. Sitio estático (HTML + CSS + JS, sin dependencias ni build), listo para GitHub Pages.
 
 ## Funciones
-- **Catálogo de 14 prendas** con filtros por categoría, ordenamiento por precio/nombre y vista rápida con talla, color y cantidad.
-- **Bolsa de pedido**: agrega varias prendas, ajusta cantidades y envía **todo el pedido en un solo mensaje de WhatsApp**, con nombre, ciudad y forma de pago. La bolsa y los datos se recuerdan en el navegador.
-- **Arma tu look**: combina camisa + pantalón/bermuda, cotiza el combo o agrégalo a la bolsa.
-- **Lookbook** con galería a pantalla completa (teclado y gestos de deslizar).
-- Secciones: categorías, cómo comprar, formas de pago, preguntas frecuentes y cierre.
-- Accesible (navegación por teclado, foco visible, diálogos con focus trap, `prefers-reduced-motion`) y adaptable de 360 px a pantallas grandes.
+- **Tienda centrada en producto**: presentación corta y el catálogo de inmediato, con barra de categorías fija (Todo, Más vendidos, Pantalones, Jeans, Camisas, Bermudas) y orden por precio o colores.
+- **15 modelos con fotos reales por color**: en cada tarjeta los círculos de color cambian la foto; la ficha abre una galería con todos los colores y vistas.
+- **Bolsa de pedido** con color, talla y cantidad; se envía completa en un solo mensaje de WhatsApp (nombre, ciudad, forma de pago).
+- Cómo comprar, compra con confianza (local en Guayaquil), preguntas frecuentes, modo claro/oscuro.
 
 ## Estructura
 ```
-index.html            Página
-assets/css/styles.css Estilos (tokens de diseño en :root)
-assets/js/app.js      Catálogo, bolsa, look builder, galería
-assets/img/*.webp     21 fotografías optimizadas (~1 MB en total)
+index.html              Página
+assets/css/styles.css   Estilos base y tokens de diseño
+assets/css/shop.css     Estilos de la tienda (grid, tarjetas, ficha)
+assets/js/catalog.js    CATÁLOGO: productos, precios, tallas y colores
+assets/js/app.js        Lógica: filtros, ficha, bolsa, WhatsApp, tema
+assets/img/p/           Fotos de producto (versión normal y -sm para el grid)
 ```
 
 ## Editar productos y precios
-Los productos están en el arreglo `PRODUCTS` al inicio de `assets/js/app.js`. Cada uno tiene `name`, `price` (usa `null` para "Precio por consulta"), `sizes`, `colors` e `img` (nombre del archivo en `assets/img/` sin extensión). El número de WhatsApp está en la constante `WA`.
+Todo está en `assets/js/catalog.js`. Cada producto tiene `name`, `price` (`null` = "Precio por consulta"), `sizes` y `variants`: una lista de `[color, archivo, vista]`. El archivo es el nombre de la foto en `assets/img/p/` sin `.webp` (debe existir también su versión `-sm`). Para marcar un producto como más vendido usa `badge` y `best`.
 
 ## Diseño
 Sistema generado con UI UX Pro Max: estilo editorial de lujo; paleta marfil, tinta, verde bosque y latón; tipografías Cormorant (títulos) y Montserrat (texto).
