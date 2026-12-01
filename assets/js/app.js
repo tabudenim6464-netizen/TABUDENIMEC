@@ -14,6 +14,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var money = function (n) { return '$' + (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)); };
+  var cents = function (c) { return '$' + (c / 100).toFixed(2).replace('.', ','); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var wa = function (text) { window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -254,8 +255,10 @@
     toast(cur.name + ' · ' + sel.color + ' · talla ' + sel.size, true);
   });
   $('#qvWa').addEventListener('click', function () {
-    wa('Hola TABU DENIM, quiero pedir:\n\n• ' + cur.name + '\n  Color: ' + sel.color + ' · Talla: ' + (sel.size || ASK) + ' · Cantidad: ' + sel.qty +
-      (cur.price ? '\n  Precio: ' + money(cur.price) : '') + '\n\n¿Me confirman disponibilidad, envío y formas de pago?');
+    if (needSize()) return;
+    addToBag(cur.id, sel.size, sel.color, sel.qty);
+    closeDialog();
+    openBag($('#bagBtn'));
   });
 
   /* ---------- Bolsa ---------- */
@@ -280,7 +283,7 @@
     }).join('');
     var empty = !bag.length;
     $('#bagEmpty').hidden = !empty; $('#orderForm').hidden = empty; $('#bagFoot').hidden = empty;
-    $('#bagSubtotal').textContent = money(subtotal);
+    updatePaymentSummary();
     $('#bagNote').textContent = (pending ? pending + (pending === 1 ? ' prenda con precio por confirmar. ' : ' prendas con precio por confirmar. ') : '') + 'El envío se cotiza según tu ciudad.';
     $('#bagHeadCount').textContent = count ? '(' + count + ')' : '';
     ['#bagCount', '#mbCount'].forEach(function (s) { $(s).textContent = count; });
@@ -300,9 +303,42 @@
   $('#clearBag').addEventListener('click', function () { if (window.confirm('¿Vaciar la bolsa?')) { bag = []; save(); renderBag(); } });
   $$('#bagEmpty [data-close]').forEach(function (a) { a.addEventListener('click', function () { setCat('todos'); }); });
 
-  var form = $('#orderForm'), saved = store.get('tabu-form', {});
-  ['name', 'city', 'pay'].forEach(function (k) { if (saved[k]) form.elements[k].value = saved[k]; });
-  form.addEventListener('input', function () { store.set('tabu-form', { name: form.elements.name.value, city: form.elements.city.value, pay: form.elements.pay.value }); });
+  var form = $('#orderForm'), KEEP = ['nombre', 'apellidos', 'whatsapp', 'ciudad', 'direccion'], saved = store.get('tabu-form2', {});
+  KEEP.forEach(function (k) { if (saved[k]) form.elements[k].value = saved[k]; });
+  form.addEventListener('input', function () { var o = {}; KEEP.forEach(function (k) { o[k] = form.elements[k].value; }); store.set('tabu-form2', o); });
+
+  /* ---------- Opciones de pago (contraentrega / anticipado 5%) ---------- */
+  var selectedPayment = null;
+  function bagCents() { return bag.reduce(function (s, it) { var p = byId[it.id]; return s + (p.price ? Math.round(p.price * 100) * it.qty : 0); }, 0); }
+  function getPaymentTotals() {
+    var base = bagCents();
+    var discount = selectedPayment === 'prepaid' ? Math.round(base * 5 / 100) : 0;
+    return { base: base, discount: discount, due: base - discount };
+  }
+  function updatePaymentSummary() {
+    var panel = $('#paymentDetail'), t = getPaymentTotals();
+    var pend = bag.some(function (it) { return !byId[it.id].price; }) ? ' Las prendas con precio por consulta se suman al confirmar.' : '';
+    $('#sumLabel').textContent = selectedPayment === 'prepaid' ? 'Total con 5% de descuento' : 'Subtotal';
+    $('#bagSubtotal').textContent = cents(t.due);
+    if (!selectedPayment) { panel.hidden = true; return; }
+    panel.hidden = false;
+    $('#paymentBase').textContent = cents(t.base);
+    $('#paymentDiscountRow').hidden = selectedPayment !== 'prepaid';
+    $('#paymentDiscount').textContent = '− ' + cents(t.discount);
+    $('#paymentDue').textContent = cents(t.due);
+    if (selectedPayment === 'cod') {
+      $('#paymentMessage').textContent = '¡Perfecto! Seleccionaste pagar al recibir.';
+      $('#paymentDueLabel').textContent = 'Prendas a pagar al recibir';
+      $('#paymentNote').textContent = 'Solo abonas el costo del envío por adelantado; tus prendas (' + cents(t.due) + ') las pagas cuando lleguen. Te confirmamos el valor del envío y cómo abonarlo por WhatsApp.' + pend;
+    } else {
+      $('#paymentMessage').textContent = '¡Excelente! Tus prendas tienen 5% de descuento por pago anticipado.';
+      $('#paymentDueLabel').textContent = 'Prendas con descuento';
+      $('#paymentNote').textContent = 'Pagas ' + cents(t.due) + ' por tus prendas. El envío es adicional y te lo confirmamos por WhatsApp junto con las instrucciones de pago.' + pend;
+    }
+  }
+  $$('input[name="paymentMethod"]').forEach(function (r) {
+    r.addEventListener('change', function () { if (!r.checked) return; selectedPayment = r.value; $('#payErr').hidden = true; updatePaymentSummary(); });
+  });
   form.addEventListener('submit', function (e) { e.preventDefault(); sendOrder(); });
   $('#sendOrder').addEventListener('click', sendOrder);
   function validate(input) {
@@ -310,20 +346,41 @@
     lab.classList.toggle('invalid', !ok); $('.err', lab).hidden = ok; input.setAttribute('aria-invalid', String(!ok));
     return ok;
   }
-  ['fName', 'fCity'].forEach(function (id) { $('#' + id).addEventListener('blur', function () { if (this.value) validate(this); }); });
+  var RULES = {
+    fNombre: function (v) { return v.length > 1; }, fApellido: function (v) { return v.length > 1; },
+    fWhatsapp: function (v) { return /^0?9\d{8}$/.test(v.replace(/[\s-]/g, '').replace(/^\+?593/, '0')); },
+    fCedula: function (v) { return /^(\d{10}|\d{13})$/.test(v.replace(/\s/g, '')); },
+    fCiudad: function (v) { return v.length > 1; }, fDireccion: function (v) { return v.length > 4; }
+  };
+  function check(input) {
+    var ok = RULES[input.id](input.value.trim()), lab = input.closest('label');
+    lab.classList.toggle('invalid', !ok); $('.err', lab).hidden = ok; input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  Object.keys(RULES).forEach(function (id) { $('#' + id).addEventListener('blur', function () { if (this.value) check(this); }); });
   function sendOrder() {
-    var okN = validate($('#fName')), okC = validate($('#fCity'));
-    if (!okN || !okC) { (okN ? $('#fCity') : $('#fName')).focus(); return; }
-    var subtotal = 0, lines = bag.map(function (it, i) {
-      var p = byId[it.id]; if (p.price) subtotal += p.price * it.qty;
-      return (i + 1) + '. ' + p.name + '\n   Color: ' + it.color + ' · Talla: ' + it.size + ' · Cant.: ' + it.qty + (p.price ? ' · ' + money(p.price * it.qty) : ' · Precio por confirmar');
+    if (!selectedPayment) {
+      $('#payErr').hidden = false;
+      $('.payment-section').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      $('input[name="paymentMethod"]').focus({ preventScroll: true });
+      return;
+    }
+    var bad = Object.keys(RULES).filter(function (id) { return !check($('#' + id)); });
+    if (bad.length) { $('#' + bad[0]).focus(); return; }
+    var f = form.elements, t = getPaymentTotals();
+    var lines = bag.map(function (it, i) {
+      var p = byId[it.id];
+      return (i + 1) + '. *' + p.name + '*\n   Color: ' + it.color + ' · Talla: ' + it.size + ' · Cant.: ' + it.qty + ' · ' + (p.price ? money(p.price * it.qty) : 'precio por confirmar');
     });
-    var f = form.elements;
-    wa('Hola TABU DENIM, quiero hacer este pedido:\n\n' + lines.join('\n') +
-      '\n\nSubtotal referencial: ' + money(subtotal) + (bag.some(function (it) { return !byId[it.id].price; }) ? ' (+ prendas por cotizar)' : '') +
-      '\n\nNombre: ' + f.name.value.trim() + '\nCiudad: ' + f.city.value.trim() + '\nForma de pago: ' + f.pay.value +
-      (f.notes.value.trim() ? '\nNotas: ' + f.notes.value.trim() : '') +
-      '\n\n¿Me confirman disponibilidad, costo de envío con Servientrega y total?');
+    var pend = bag.some(function (it) { return !byId[it.id].price; }) ? '\n(+ prendas con precio por confirmar)' : '';
+    var payInfo = selectedPayment === 'cod'
+      ? '📦 *Forma de pago: CONTRAENTREGA*\n💵 *Prendas al recibir:* ' + cents(t.due) + pend + '\n🚚 *Envío:* se abona por adelantado (valor pendiente de confirmar).\n⚠️ Confirmen el costo del envío y cómo abonarlo antes de procesar el pedido.'
+      : '💳 *Forma de pago: ANTICIPADO*\n💵 *Precio de las prendas:* ' + cents(t.base) + '\n🎁 *Descuento 5%:* -' + cents(t.discount) + '\n✅ *Prendas con descuento:* ' + cents(t.due) + pend + '\n🚚 *Envío:* adicional, pendiente de cotizar.\n⚠️ Envíen instrucciones de pago y confirmen el total final.';
+    wa('🛒 *SOLICITUD DE PEDIDO · TABU DENIM*\n\n' + lines.join('\n') + '\n\n' + payInfo +
+      '\n\n👤 *Cliente:*\n• Nombre: ' + f.nombre.value.trim() + '\n• Apellidos: ' + f.apellidos.value.trim() + '\n• WhatsApp: ' + f.whatsapp.value.trim() + '\n• Cédula: ' + f.cedula.value.trim() +
+      '\n\n📦 *Datos para el envío:*\n• Ciudad: ' + f.ciudad.value.trim() + '\n• Dirección: ' + f.direccion.value.trim() +
+      (f.notes.value.trim() ? '\n• Notas: ' + f.notes.value.trim() : '') +
+      '\n\nQuiero confirmar mi pedido y el costo de envío.');
   }
 
   /* ---------- Toast ---------- */
