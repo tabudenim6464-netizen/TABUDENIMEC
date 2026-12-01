@@ -43,7 +43,7 @@
     if (animate && !reduce && document.startViewTransition) document.startViewTransition(set); else set();
     themeBtn.setAttribute('aria-label', t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
-    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0e1210' : '#f5f1e8');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#09090b' : '#ffffff');
   }
   applyTheme(root.getAttribute('data-theme') || 'light');
   themeBtn.addEventListener('click', function () {
