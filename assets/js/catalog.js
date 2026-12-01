@@ -18,7 +18,7 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
-    'Caqui': '#b9a986', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
+    'Caqui': '#b9a986', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
     'Khaki / camel': '#b39069', 'Azul claro': '#9db8d6', 'Azul grisáceo': '#7d8ea3', 'Beige / crema': '#e3d8c0', 'Café': '#6b4a33',
     'Verde salvia': '#6f8a69', 'Rosa': '#e7a9b5',
     'Azul marino ': '#1d2945', 'Oliva': '#5f6449', 'Azul petróleo ': '#1f5b70'
@@ -81,6 +81,17 @@ window.TABU_CATALOG = (function () {
       feats: ['Cinturón rayado incluido', 'Gabardina', 'Tallas 38 a 42'],
       variants: [['Beige', 'bermuda-cinturon-beige'], ['Blanco', 'bermuda-cinturon-blanco'], ['Negro', 'bermuda-cinturon-negro'], ['Gris', 'bermuda-cinturon-gris'],
         ['Café oscuro', 'bermuda-cinturon-cafe-oscuro'], ['Verde oliva', 'bermuda-cinturon-verde-oliva']] },
+
+    { id: 'baggy', cat: 'pantalones', name: 'Pantalón Baggy High Italiano', line: 'Estilo urbano · Italian fit', price: null, sizes: R(30, 44), badge: 'Nuevo',
+      desc: 'Fit amplio con caída elegante: pretina con doble botón, cinta frontal decorativa, pinzas delanteras y pretina elástica en la parte posterior.',
+      feats: ['Corte baggy de pierna amplia', 'Doble botón y pinzas', 'Elástico trasero'],
+      variants: [['Beige claro', 'baggy-beige-claro'], ['Beige claro', 'baggy-detalles', 'detalles'], ['Negro', 'baggy-negro'], ['Blanco', 'baggy-blanco'], ['Azul marino', 'baggy-azul-marino'],
+        ['Camel', 'baggy-camel'], ['Chocolate', 'baggy-chocolate'], ['Gris claro', 'baggy-gris-claro'], ['Gris oscuro', 'baggy-gris-oscuro']] },
+    { id: 'camisa-textura', cat: 'camisas', name: 'Camisa de tela con textura antiarrugas', line: 'Básicos con estilo · Manga corta', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga corta en tela con textura y propiedad antiarrugas. Diseño limpio y versátil para elevar cualquier outfit sin perder comodidad.',
+      feats: ['Antiarrugas', 'Tela con textura', 'Manga corta'],
+      variants: [['Blanco', 'camisa-textura-blanco'], ['Negro', 'camisa-textura-negro'], ['Azul cielo', 'camisa-textura-azul-cielo'], ['Verde salvia', 'camisa-textura-verde-salvia'],
+        ['Rosa', 'camisa-textura-rosa'], ['Vino', 'camisa-textura-vino']] },
 
     /* ---------- Catálogo actualizado ---------- */
     { id: 'gurkha', cat: 'pantalones', name: 'Pantalón Gurkha', line: 'Línea luxury · Corte Gurkha', price: 38, sizes: R(30, 42),
