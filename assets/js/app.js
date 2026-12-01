@@ -24,8 +24,13 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var sizeRange = function (p) { return p.sizes.length > 1 ? p.sizes[0] + '–' + p.sizes[p.sizes.length - 1] : p.sizes[0]; };
-  var priceTxt = function (p) { return p.price ? money(p.price) : 'Precio por consulta'; };
+  var sizeRange = function (p) { if (p.sizesLabel) return p.sizesLabel; return 'Tallas ' + (p.sizes.length > 1 ? p.sizes[0] + '–' + p.sizes[p.sizes.length - 1] : p.sizes[0]); };
+  /* Opciones de compra: productos simples = 1 opción con 1 grupo de tallas; conjuntos = varias opciones con varias tallas */
+  var optsOf = function (p) { return p.options || [{ label: '', price: p.price, groups: [['Talla', p.sizes]] }]; };
+  var minPrice = function (p) { return Math.min.apply(null, optsOf(p).map(function (o) { return o.price || 1e9; })); };
+  var priceTxt = function (p) { if (p.options) return 'Desde ' + money(minPrice(p)); return p.price ? money(p.price) : 'Precio por consulta'; };
+  var unitOf = function (it) { return optsOf(byId[it.id])[it.opt || 0].price; };
+  var nameOf = function (it) { var p = byId[it.id]; return p.name + (p.options ? ' · ' + p.options[it.opt || 0].label : ''); };
   var firstImg = function (p, color) {
     var v = p.variants.filter(function (x) { return x.color === color && !x.view; })[0] || p.variants[0];
     return v.img;
@@ -92,8 +97,8 @@
       '<div class="pcard-body">' +
         '<div class="sws" role="group" aria-label="Colores de ' + esc(p.name) + '">' + dots + '</div>' +
         '<h3 class="pcard-title"><button type="button" data-open="' + p.id + '">' + esc(p.name) + '</button></h3>' +
-        '<p class="pcard-meta"><span class="pcard-color">' + esc(c0.color) + '</span> · ' + p.colors.length + (p.colors.length === 1 ? ' color' : ' colores') + ' · Tallas ' + sizeRange(p) + '</p>' +
-        '<p class="pcard-price' + (p.price ? '' : ' ask') + '">' + priceTxt(p) + '</p>' +
+        '<p class="pcard-meta"><span class="pcard-color">' + esc(c0.color) + '</span> · ' + p.colors.length + (p.colors.length === 1 ? ' color' : ' colores') + ' · ' + sizeRange(p) + '</p>' +
+        '<p class="pcard-price' + (p.price || p.options ? '' : ' ask') + '">' + priceTxt(p) + '</p>' +
         '<button class="pcard-add" type="button" data-open="' + p.id + '"><svg><use href="#i-bag"/></svg> Elegir talla</button>' +
       '</div></article>';
   }
@@ -204,15 +209,16 @@
   }
   function openQV(id, from, color) {
     var p = byId[id]; if (!p) return; cur = p;
-    sel = { size: '', color: color || p.colors[0].color, qty: 1 };
+    sel = { opt: 0, sizes: [], color: color || p.colors[0].color, qty: 1 };
     qv.classList.toggle('contain', !!p.contain);
     $('#qvKicker').textContent = p.line;
     $('#qvTitle').textContent = p.name;
-    $('#qvPrice').textContent = priceTxt(p);
+    $('#qvOptsBox').hidden = !p.options;
+    if (p.options) chips($('#qvOpts'), p.options.map(function (o) { return o.label + ' · ' + money(o.price); }), p.options[0].label + ' · ' + money(p.options[0].price), false);
     $('#qvBadge').textContent = p.badge || ''; $('#qvBadge').hidden = !p.badge;
     $('#qvDesc').textContent = p.desc;
     $('#qvFeats').innerHTML = p.feats.map(function (f) { return '<li><svg><use href="#i-check"/></svg>' + esc(f) + '</li>'; }).join('');
-    chips($('#qvSizes'), p.sizes.concat([ASK]), '', false);
+    renderSizes();
     chips($('#qvColors'), p.colors, sel.color, true);
     $('#qvColorName').textContent = sel.color;
     $('#qvQty').textContent = '1';
@@ -241,26 +247,59 @@
       var n = cs[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + cs.length) % cs.length]; n.focus(); n.click();
     });
   }
-  radio($('#qvSizes'), function (v) { sel.size = v; $('#qvSizeErr').hidden = true; });
+  function renderSizes() {
+    var o = optsOf(cur)[sel.opt], multi = o.groups.length > 1;
+    sel.sizes = o.groups.map(function () { return ''; });
+    $('#qvPrice').textContent = cur.options ? money(o.price) : priceTxt(cur);
+    $('#qvSizes').innerHTML = o.groups.map(function (g, gi) {
+      return '<div class="size-group" data-g="' + gi + '">' + (multi ? '<p class="size-sub">Talla de ' + esc(g[0].toLowerCase()) + '</p>' : '') +
+        '<div class="chips" role="radiogroup" aria-label="Talla' + (multi ? ' de ' + esc(g[0].toLowerCase()) : '') + '">' +
+        g[1].concat([ASK]).map(function (z) { return '<button type="button" class="chip" role="radio" data-val="' + esc(z) + '" aria-checked="false">' + esc(z) + '</button>'; }).join('') +
+        '</div></div>';
+    }).join('');
+    $('#qvSizeErr').hidden = true;
+  }
+  function sizeStr() {
+    var o = optsOf(cur)[sel.opt];
+    return o.groups.map(function (g, i) { return (o.groups.length > 1 ? g[0] + ' ' : '') + sel.sizes[i]; }).join(' · ');
+  }
+  $('#qvSizes').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    var grp = c.closest('.size-group');
+    $$('.chip', grp).forEach(function (x) { x.setAttribute('aria-checked', String(x === c)); });
+    sel.sizes[+grp.dataset.g] = c.dataset.val;
+    if (sel.sizes.every(Boolean)) $('#qvSizeErr').hidden = true;
+  });
+  $('#qvSizes').addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) < 0 || !e.target.closest('.chip')) return;
+    e.preventDefault(); e.stopPropagation();
+    var cs = $$('.chip', e.target.closest('.chips')), i = cs.indexOf(document.activeElement);
+    var n = cs[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + cs.length) % cs.length]; n.focus(); n.click();
+  });
+  radio($('#qvOpts'), function (v) {
+    sel.opt = $$('#qvOpts .chip').map(function (x) { return x.dataset.val; }).indexOf(v);
+    renderSizes();
+  });
   radio($('#qvColors'), function (v) { setColor(v); });
   $('#qvMinus').addEventListener('click', function () { sel.qty = Math.max(1, sel.qty - 1); $('#qvQty').textContent = sel.qty; });
   $('#qvPlus').addEventListener('click', function () { sel.qty = Math.min(20, sel.qty + 1); $('#qvQty').textContent = sel.qty; });
   function needSize() {
-    if (sel.size) return false;
+    if (sel.sizes.every(Boolean)) return false;
     var s = $('#qvSizes'); $('#qvSizeErr').hidden = false;
+    $('#qvSizeErr').textContent = sel.sizes.length > 1 ? 'Elige ambas tallas' : 'Elige una talla';
     s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
     s.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     return true;
   }
   $('#qvAdd').addEventListener('click', function () {
     if (needSize()) return;
-    addToBag(cur.id, sel.size, sel.color, sel.qty);
+    addToBag(cur.id, sizeStr(), sel.color, sel.qty, sel.opt);
     closeDialog();
-    toast(cur.name + ' · ' + sel.color + ' · talla ' + sel.size, true);
+    toast(cur.name + ' · ' + sel.color + ' · talla ' + sizeStr(), true);
   });
   $('#qvWa').addEventListener('click', function () {
     if (needSize()) return;
-    addToBag(cur.id, sel.size, sel.color, sel.qty);
+    addToBag(cur.id, sizeStr(), sel.color, sel.qty, sel.opt);
     closeDialog();
     openBag($('#bagBtn'));
   });
@@ -269,20 +308,21 @@
   var bag = store.get('tabu-bag-v2', []).filter(function (it) { return byId[it.id]; });
   var bagEl = $('#bag'), bagOverlay = $('#bagOverlay');
   function save() { store.set('tabu-bag-v2', bag); }
-  function addToBag(id, size, color, qty) {
-    var ex = bag.filter(function (it) { return it.id === id && it.size === size && it.color === color; })[0];
-    if (ex) ex.qty = Math.min(20, ex.qty + qty); else bag.push({ id: id, size: size, color: color, qty: qty });
+  function addToBag(id, size, color, qty, opt) {
+    opt = opt || 0;
+    var ex = bag.filter(function (it) { return it.id === id && it.size === size && it.color === color && (it.opt || 0) === opt; })[0];
+    if (ex) ex.qty = Math.min(20, ex.qty + qty); else bag.push({ id: id, size: size, color: color, qty: qty, opt: opt });
     save(); renderBag(true);
   }
   function renderBag(bump) {
     var count = bag.reduce(function (s, it) { return s + it.qty; }, 0), subtotal = 0, pending = 0;
     $('#bagList').innerHTML = bag.map(function (it, i) {
-      var p = byId[it.id];
-      if (p.price) subtotal += p.price * it.qty; else pending += it.qty;
+      var p = byId[it.id], u = unitOf(it);
+      if (u) subtotal += u * it.qty; else pending += it.qty;
       return '<li class="bag-item"><img class="' + (p.contain ? 'contain' : '') + '" src="' + img(firstImg(p, it.color), true) + '" alt="" width="84" height="112" loading="lazy">' +
-        '<div><h3>' + esc(p.name) + '</h3><p class="bag-meta">' + esc(it.color) + ' · Talla ' + esc(it.size) + '</p>' +
+        '<div><h3>' + esc(nameOf(it)) + '</h3><p class="bag-meta">' + esc(it.color) + ' · Talla ' + esc(it.size) + '</p>' +
         '<div class="bag-row"><div class="qty"><button type="button" data-dec="' + i + '" aria-label="Restar uno"><svg><use href="#i-minus"/></svg></button><output>' + it.qty + '</output><button type="button" data-inc="' + i + '" aria-label="Sumar uno"><svg><use href="#i-plus"/></svg></button></div>' +
-        '<span class="bag-price">' + (p.price ? money(p.price * it.qty) : 'Por consultar') + '</span>' +
+        '<span class="bag-price">' + (u ? money(u * it.qty) : 'Por consultar') + '</span>' +
         '<button class="bag-remove" type="button" data-rm="' + i + '" aria-label="Quitar ' + esc(p.name) + '"><svg><use href="#i-trash"/></svg></button></div></div></li>';
     }).join('');
     var empty = !bag.length;
@@ -313,7 +353,7 @@
 
   /* ---------- Opciones de pago (contraentrega / anticipado 5%) ---------- */
   var selectedPayment = null;
-  function bagCents() { return bag.reduce(function (s, it) { var p = byId[it.id]; return s + (p.price ? Math.round(p.price * 100) * it.qty : 0); }, 0); }
+  function bagCents() { return bag.reduce(function (s, it) { var u = unitOf(it); return s + (u ? Math.round(u * 100) * it.qty : 0); }, 0); }
   function getPaymentTotals() {
     var base = bagCents();
     var discount = selectedPayment === 'prepaid' ? Math.round(base * 5 / 100) : 0;
@@ -321,7 +361,7 @@
   }
   function updatePaymentSummary() {
     var panel = $('#paymentDetail'), t = getPaymentTotals();
-    var pend = bag.some(function (it) { return !byId[it.id].price; }) ? ' Las prendas con precio por consulta se suman al confirmar.' : '';
+    var pend = bag.some(function (it) { return !unitOf(it); }) ? ' Las prendas con precio por consulta se suman al confirmar.' : '';
     $('#sumLabel').textContent = selectedPayment === 'prepaid' ? 'Total con 5% de descuento' : 'Subtotal';
     $('#bagSubtotal').textContent = cents(t.due);
     if (!selectedPayment) { panel.hidden = true; return; }
@@ -373,10 +413,10 @@
     if (bad.length) { $('#' + bad[0]).focus(); return; }
     var f = form.elements, t = getPaymentTotals();
     var lines = bag.map(function (it, i) {
-      var p = byId[it.id];
-      return (i + 1) + '. *' + p.name + '*\n   Color: ' + it.color + ' · Talla: ' + it.size + ' · Cant.: ' + it.qty + ' · ' + (p.price ? money(p.price * it.qty) : 'precio por confirmar');
+      var u = unitOf(it);
+      return (i + 1) + '. *' + nameOf(it) + '*\n   Color: ' + it.color + ' · Talla: ' + it.size + ' · Cant.: ' + it.qty + ' · ' + (u ? money(u * it.qty) : 'precio por confirmar');
     });
-    var pend = bag.some(function (it) { return !byId[it.id].price; }) ? '\n(+ prendas con precio por confirmar)' : '';
+    var pend = bag.some(function (it) { return !unitOf(it); }) ? '\n(+ prendas con precio por confirmar)' : '';
     var payInfo = selectedPayment === 'cod'
       ? '📦 *Forma de pago: CONTRAENTREGA*\n💵 *Prendas al recibir:* ' + cents(t.due) + pend + '\n🚚 *Envío:* se abona por adelantado (valor pendiente de confirmar).\n⚠️ Confirmen el costo del envío y cómo abonarlo antes de procesar el pedido.'
       : '💳 *Forma de pago: ANTICIPADO*\n💵 *Precio de las prendas:* ' + cents(t.base) + '\n🎁 *Descuento 5%:* -' + cents(t.discount) + '\n✅ *Prendas con descuento:* ' + cents(t.due) + pend + '\n🚚 *Envío:* adicional, pendiente de cotizar.\n⚠️ Envíen instrucciones de pago y confirmen el total final.';

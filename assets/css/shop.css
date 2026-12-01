@@ -228,3 +228,9 @@ a,button,label,summary,select{touch-action:manipulation}
   .proof-card strong{font-size:38px}
   .shop-bar .result-count{font-size:12px}
 }
+
+/* Opciones de compra (conjuntos) y grupos de tallas */
+#qvSizes{display:grid;gap:12px}
+.size-sub{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.chips-opts{display:grid;gap:8px}
+.chips-opts .chip{justify-content:flex-start;text-align:left;padding:10px 14px;min-height:46px}

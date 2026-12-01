@@ -18,7 +18,8 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
-    'Caqui': '#b9a986',
+    'Caqui': '#b9a986', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
+    'Khaki / camel': '#b39069', 'Azul claro': '#9db8d6', 'Azul grisáceo': '#7d8ea3', 'Beige / crema': '#e3d8c0', 'Café': '#6b4a33',
     'Verde salvia': '#6f8a69', 'Rosa': '#e7a9b5',
     'Azul marino ': '#1d2945', 'Oliva': '#5f6449', 'Azul petróleo ': '#1f5b70'
   };
@@ -42,6 +43,49 @@ window.TABU_CATALOG = (function () {
       desc: 'Lino fresco con ajuste elástico ultra cómodo y tonos neutros que combinan con absolutamente todo.',
       feats: ['Lino fresco', 'Cintura con elástico', 'Tonos neutros'],
       variants: [['Marrón', 'editorial-taburete']] },
+
+    /* ---------- Nueva colección (catálogo Old Money · Lino Aventure), en orden ---------- */
+    { id: 'conjunto-lino', cat: 'conjuntos', name: 'Conjunto Lino Old Money', line: 'Elegancia relajada · Camisa + pantalón', price: 35, badge: 'Nuevo',
+      sizesLabel: 'Pantalón 30–42 · Camisa S–XXXL',
+      options: [
+        { label: 'Conjunto camisa + pantalón', price: 75, groups: [['Pantalón', ['30', '32', '34', '38', '40', '42']], ['Camisa', ['S', 'M', 'L', 'XL', 'XXL', 'XXXL']]] },
+        { label: 'Solo pantalón', price: 38, groups: [['Pantalón', ['30', '32', '34', '38', '40', '42']]] },
+        { label: 'Solo camisa', price: 35, groups: [['Camisa', ['S', 'M', 'L', 'XL', 'XXL', 'XXXL']]] }
+      ],
+      desc: 'Conjunto de camisa de manga corta y pantalón de vestir con pinzas, en tono lino claro. Un look elegante, fresco y fácil de combinar. Llévalo completo por $75 o cada pieza por separado.',
+      feats: ['Camisa manga corta + pantalón con pinzas', 'Conjunto $75 · pantalón $38 · camisa $35', 'Tono lino claro'],
+      variants: [['Lino claro', 'conjunto-lino-1'], ['Lino claro', 'conjunto-lino-2', 'pose 2'], ['Lino claro', 'conjunto-lino-3', 'pose 3']] },
+    { id: 'lino-aventure', cat: 'pantalones', name: 'Pantalón Lino Aventure', line: 'Elegancia cómoda · Pretina elástica', price: 35, sizes: ['30', '32', '34', '38', '40', '42', '44'], badge: 'Nuevo',
+      desc: 'Pantalón de lino estilo elegante casual en tono verde olivo. Su pretina elástica brinda un ajuste cómodo, mientras que el corte recto y los pliegues delanteros mantienen una apariencia sofisticada.',
+      feats: ['Pretina elástica', 'Pliegues delanteros', 'Corte recto'],
+      variants: [['Verde olivo', 'aventure-frontal'], ['Verde olivo', 'aventure-look', 'look'], ['Verde olivo', 'aventure-posterior', 'posterior'], ['Verde olivo', 'aventure-pretina', 'detalle de pretina']] },
+    { id: 'camisa-lino', cat: 'camisas', name: 'Camisa de lino', line: 'Colección lino · Manga corta', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de lino en tono claro, con manga corta, cuello clásico y botones frontales. Una pieza versátil para un look fresco y sofisticado.',
+      feats: ['Lino', 'Manga corta', 'Cuello clásico'],
+      variants: [['Lino claro', 'camisa-lino-modelo'], ['Lino claro', 'camisa-lino-textura', 'detalle']] },
+    { id: 'tamiami', cat: 'camisas', name: 'Camisa Columbia PFG Tamiami II', line: 'Outdoor · Manga corta', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga corta estilo outdoor de la línea PFG: bolsillos frontales, parche en el pecho y ventilación posterior con el distintivo PFG. Funcional y fresca para el día a día.',
+      feats: ['Manga corta', 'Bolsillos frontales', 'Ventilación posterior'],
+      variants: [['Blanco', 'tamiami-blanco'], ['Blanco', 'tamiami-blanco-posterior', 'posterior'], ['Azul marino', 'tamiami-azul-marino'], ['Arena', 'tamiami-arena'],
+        ['Verde oliva', 'tamiami-verde-oliva'], ['Negro', 'tamiami-negro'], ['Gris carbón', 'tamiami-gris-carbon']] },
+    { id: 'polo-rl', cat: 'camisas', name: 'Camisa Polo Ralph Lauren Button-Down', line: 'Colección clásica · Manga larga', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga larga con cuello button-down, botonadura frontal y Pony bordado al pecho. Versátil para combinar con pantalones de vestir o looks casuales.',
+      feats: ['Cuello button-down', 'Manga larga', 'Pony bordado'],
+      variants: [['Azul cielo', 'polo-rl-azul-cielo'], ['Blanco', 'polo-rl-blanco'], ['Negro', 'polo-rl-negro'], ['Verde oliva', 'polo-rl-verde-oliva']] },
+    { id: 'mon-jeans', cat: 'jeans', name: 'Denim Mon Jeans', line: 'Denim · Corte casual', price: 35, sizes: R(30, 44), badge: 'Nuevo',
+      desc: 'Jeans de estilo casual con diseño clásico de cinco bolsillos y una silueta fácil de combinar. Un básico versátil para tus outfits de todos los días.',
+      feats: ['5 bolsillos', 'Corte casual', 'Tallas 30 a 44'],
+      variants: [['Negro', 'mon-negro'], ['Khaki / camel', 'mon-khaki'], ['Azul claro', 'mon-azul-claro'], ['Azul grisáceo', 'mon-azul-grisaceo'], ['Beige / crema', 'mon-beige']] },
+    { id: 'bermuda-cargo-gab', cat: 'bermudas', name: 'Bermuda cargo de gabardina', line: 'Colección casual · Cargo', price: 33, sizes: ['38', '40', '42'], contain: true, badge: 'Nuevo',
+      desc: 'Bermuda de gabardina con bolsillos laterales tipo cargo, trabillas para cinturón y un diseño práctico para combinar en looks casuales.',
+      feats: ['Gabardina', 'Bolsillos cargo', 'Tallas 38 a 42'],
+      variants: [['Camel', 'bermuda-cargo-camel'], ['Arena', 'bermuda-cargo-arena'], ['Blanco', 'bermuda-cargo-blanco'], ['Gris', 'bermuda-cargo-gris'],
+        ['Negro', 'bermuda-cargo-negro'], ['Café', 'bermuda-cargo-cafe'], ['Verde oliva', 'bermuda-cargo-verde-oliva']] },
+    { id: 'bermuda-cinturon', cat: 'bermudas', name: 'Bermuda de gabardina con cinturón', line: 'Colección casual · Cinturón incluido', price: 33, sizes: ['38', '40', '42'], contain: true, badge: 'Nuevo',
+      desc: 'Bermuda de gabardina con bolsillos laterales, corte casual y cinturón rayado incluido. Una opción cómoda y fácil de combinar para el día a día.',
+      feats: ['Cinturón rayado incluido', 'Gabardina', 'Tallas 38 a 42'],
+      variants: [['Beige', 'bermuda-cinturon-beige'], ['Blanco', 'bermuda-cinturon-blanco'], ['Negro', 'bermuda-cinturon-negro'], ['Gris', 'bermuda-cinturon-gris'],
+        ['Café oscuro', 'bermuda-cinturon-cafe-oscuro'], ['Verde oliva', 'bermuda-cinturon-verde-oliva']] },
 
     /* ---------- Catálogo actualizado ---------- */
     { id: 'gurkha', cat: 'pantalones', name: 'Pantalón Gurkha', line: 'Línea luxury · Corte Gurkha', price: 38, sizes: R(30, 42),
@@ -105,6 +149,6 @@ window.TABU_CATALOG = (function () {
 
   return {
     products: P,
-    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['jeans', 'Jeans'], ['camisas', 'Camisas']]
+    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['conjuntos', 'Conjuntos'], ['jeans', 'Jeans'], ['camisas', 'Camisas'], ['bermudas', 'Bermudas']]
   };
 })();
