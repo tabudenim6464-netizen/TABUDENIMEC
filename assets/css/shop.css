@@ -181,3 +181,50 @@
 .order-form,.order-form>*,.payment-options>*{min-width:0}
 .payment-section{display:block}
 .form-2>*{min-width:0}.order-form input,.order-form textarea{width:100%;min-width:0}.order-form .payment-option input{width:18px}
+
+/* =========================================================
+   Auditoría UI UX Pro Max (accesibilidad, toque, rendimiento)
+   ========================================================= */
+/* CLS: reservar el espacio del catálogo mientras JS lo dibuja */
+.js .pgrid:not(.is-ready){min-height:140vh}
+/* tap-delay */
+a,button,label,summary,select{touch-action:manipulation}
+/* Contraste */
+:root[data-theme="dark"] .filter[aria-pressed="true"] sup{color:#7a5c2e}
+.footer .logo-xl{color:#f5f1e8}
+.payment-pill{color:#145c38}
+:root[data-theme="dark"] .payment-pill{color:#8be0b3}
+/* Objetivos táctiles ≥44px */
+.sw{width:40px;height:40px}
+.sw::before{width:20px;height:20px}
+.sw::after{inset:5px}
+.sw-more{min-height:40px;min-width:32px}
+.sws{gap:0;min-height:40px;margin-left:-6px}
+.shop-bar .filter,.filter{min-height:44px}
+.shop-bar .sort select{min-height:44px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{flex:none;width:44px}
+.footer-col a,.footer-col span{min-height:44px}
+.pcard-title button{padding:8px 0;margin:-8px 0}
+.intro-quick a{min-height:44px}
+@media (max-width:760px){
+  .sw{width:40px;height:40px}
+  .sw::before{width:18px;height:18px}
+  .shop-bar .filter{min-height:44px}
+  .shop-bar .sort select{min-height:44px}
+}
+@media (max-width:760px){
+  .header-inner{gap:4px}
+  .menu-btn{margin-left:-8px}
+  .logo{font-size:19px;letter-spacing:.24em}
+  .header-actions{gap:0;margin-right:-8px}
+}
+@media (max-width:360px){.logo{font-size:17px;letter-spacing:.2em}}
+.shop-bar-end>*,.proof-grid>*{min-width:0}
+.shop-bar .sort{min-width:0;flex:1 1 auto;display:flex;justify-content:flex-end}
+.shop-bar .sort select{min-width:0;width:100%;max-width:240px}
+@media (max-width:360px){
+  .proof-grid{grid-template-columns:1fr}
+  .proof-card strong{font-size:38px}
+  .shop-bar .result-count{font-size:12px}
+}

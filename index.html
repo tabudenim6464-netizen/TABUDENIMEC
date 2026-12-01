@@ -7,7 +7,7 @@
 <meta name="description" content="TABU DENIM: pantalones Gurkha, casimir Old Money, lino y cargo; jeans Boyfriend; camisas Columbia y de lino. Elige color y talla y pide por WhatsApp. Envíos a todo Ecuador y local en Guayaquil.">
 <meta name="theme-color" content="#f5f1e8" id="metaTheme">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var t=localStorage.getItem('tabu-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})()</script>
+<script>(function(){try{var t=localStorage.getItem('tabu-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})()</script>
 <meta property="og:title" content="TABU DENIM — Old Money Collection">
 <meta property="og:description" content="Moda masculina atemporal. Pide por WhatsApp y recibe en todo Ecuador.">
 <meta property="og:image" content="assets/img/p/gurkha-camel.webp">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261201b">
-<link rel="stylesheet" href="assets/css/shop.css?v=20261201b">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/shop.css?v=20261201c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"TABU DENIM",
 "description":"Moda masculina de inspiración Old Money: pantalones de lino, camisas, denim y pantalones tácticos.",
@@ -131,14 +131,14 @@
   </div>
   <div class="wrap">
     <div class="pgrid" id="grid"><noscript><p>Activa JavaScript para ver el catálogo o escríbenos por <a href="https://wa.me/593983077517">WhatsApp</a>.</p></noscript></div>
-    <aside class="consult">
+    <div class="consult">
       <div>
         <p class="kicker">¿No encuentras algo?</p>
         <h3>Te ayudamos con tu talla o color.</h3>
         <p>Escríbenos y te confirmamos disponibilidad, medidas y combinaciones en minutos.</p>
       </div>
       <a class="btn btn-dark" href="https://wa.me/593983077517?text=Hola%20TABU%20DENIM%2C%20quiero%20ayuda%20para%20elegir%20talla%20y%20color" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> Hablar con un asesor</a>
-    </aside>
+    </div>
     <p class="fineprint">Precios en dólares. Disponibilidad sujeta a confirmación por WhatsApp. Los tonos pueden variar ligeramente según tu pantalla.</p>
   </div>
 </section>
@@ -239,11 +239,13 @@
   </div>
 </footer>
 
+<nav class="quick-actions" aria-label="Accesos rápidos">
 <a class="fab-wa" href="https://wa.me/593983077517?text=Hola%20TABU%20DENIM%2C%20tengo%20una%20consulta" target="_blank" rel="noopener noreferrer" aria-label="Chatea con TABU DENIM por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div class="mobile-bar">
   <a href="https://wa.me/593983077517?text=Hola%20TABU%20DENIM%2C%20tengo%20una%20consulta" class="mb-link" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> Asesoría</a>
   <button type="button" class="mb-bag" id="mbBag"><svg><use href="#i-bag"/></svg> Mi bolsa <span id="mbCount">0</span></button>
 </div>
+</nav>
 
 <!-- Ficha de producto -->
 <div class="overlay" id="qvOverlay" hidden></div>
@@ -281,7 +283,7 @@
 
 <!-- Bag drawer -->
 <div class="overlay" id="bagOverlay" hidden></div>
-<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+<div class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
   <div class="drawer-head"><h2 id="bagTitle">Tu bolsa <span id="bagHeadCount"></span></h2><button class="icon-btn" type="button" data-close aria-label="Cerrar bolsa"><svg><use href="#i-x"/></svg></button></div>
   <div class="drawer-body">
     <div class="bag-empty" id="bagEmpty">
@@ -344,11 +346,11 @@
     <button class="btn btn-wa full" id="sendOrder" type="button"><svg><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</button>
     <button class="text-btn" id="clearBag" type="button">Vaciar bolsa</button>
   </div>
-</aside>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/catalog.js?v=20261201b" defer></script>
-<script src="assets/js/app.js?v=20261201b" defer></script>
+<script src="assets/js/catalog.js?v=20261201c" defer></script>
+<script src="assets/js/app.js?v=20261201c" defer></script>
 </body>
 </html>

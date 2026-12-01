@@ -72,7 +72,10 @@
     return '<button class="filter" type="button" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === 'todos') + '">' + c[1] + ' <sup>' + n + '</sup></button>';
   }).join('');
 
-  var MAXDOTS = 6;
+  var small = window.matchMedia('(max-width:760px)');
+  var MAXDOTS = small.matches ? 4 : 6;
+  var onSmall = function () { var m = small.matches ? 4 : 6; if (m !== MAXDOTS) { MAXDOTS = m; render(); } };
+  if (small.addEventListener) small.addEventListener('change', onSmall);
   function cardHTML(p, i) {
     var c0 = p.colors[0];
     var dots = p.colors.slice(0, MAXDOTS).map(function (c, k) {
@@ -101,6 +104,7 @@
     else if (state.sort === 'price-desc') list.sort(function (a, b) { return (b.price || -1) - (a.price || -1); });
     else if (state.sort === 'colors') list.sort(function (a, b) { return b.colors.length - a.colors.length; });
     grid.innerHTML = list.map(cardHTML).join('');
+    grid.classList.add('is-ready');
     countEl.textContent = list.length + (list.length === 1 ? ' modelo' : ' modelos');
   }
   function setCat(cat, scroll) {
