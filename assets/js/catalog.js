@@ -38,11 +38,6 @@ window.TABU_CATALOG = (function () {
       variants: [['Azul marino', 'nike-cargo-azul-marino'], ['Negro', 'nike-cargo-negro'], ['Beige arena', 'nike-cargo-beige-arena'], ['Verde oliva', 'nike-cargo-verde-oliva'],
         ['Gris oscuro', 'nike-cargo-gris-oscuro'], ['Gris claro', 'nike-cargo-gris-claro'], ['Azul pizarra', 'nike-cargo-azul-pizarra'], ['Azul acero', 'nike-cargo-azul-acero'],
         ['Gris cemento', 'nike-cargo-gris-cemento'], ['Marrón topo', 'nike-cargo-marron-topo']] },
-    { id: 'lino-elastico', cat: 'pantalones', name: 'Pantalón de lino con elástico', line: 'The linen edit', price: null, sizes: R(30, 40),
-      badge: 'Top ventas', best: 3,
-      desc: 'Lino fresco con ajuste elástico ultra cómodo y tonos neutros que combinan con absolutamente todo.',
-      feats: ['Lino fresco', 'Cintura con elástico', 'Tonos neutros'],
-      variants: [['Marrón', 'editorial-taburete']] },
 
     /* ---------- Nueva colección (catálogo Old Money · Lino Aventure), en orden ---------- */
     { id: 'conjunto-lino', cat: 'conjuntos', name: 'Conjunto Lino Old Money', line: 'Elegancia relajada · Camisa + pantalón', price: 35, badge: 'Nuevo',
