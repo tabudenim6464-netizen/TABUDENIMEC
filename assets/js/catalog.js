@@ -18,6 +18,7 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
+    'Verde salvia': '#6f8a69', 'Rosa': '#e7a9b5',
     'Azul marino ': '#1d2945', 'Oliva': '#5f6449', 'Azul petróleo ': '#1f5b70'
   };
 
@@ -57,6 +58,12 @@ window.TABU_CATALOG = (function () {
       desc: 'Pantalón de corte clásico y elegante en tela casimir, ideal para combinar con camisas y looks casuales o formales.',
       feats: ['Tela casimir', 'Corte clásico', 'Tallas 30 a 42'],
       variants: [['Café mocha', 'pantalon-cafe-mocha'], ['Beige', 'pantalon-beige'], ['Blanco', 'pantalon-blanco'], ['Negro', 'pantalon-negro'], ['Verde', 'pantalon-verde']] },
+    { id: 'luxury-elastico', cat: 'pantalones', name: 'Pantalón Luxury con elástico trasero', line: 'Línea luxury · Pretina elástica', price: 35, sizes: R(30, 40),
+      desc: 'Pantalón Luxury de pinzas con pretina elástica en la parte trasera: se ve de vestir por delante y se siente cómodo todo el día. Bolsillo trasero con vivo y caída recta.',
+      feats: ['Elástico en la parte trasera', 'Pinzas delanteras', 'Tallas 30 a 40'],
+      variants: [['Negro', 'luxury-elastico-negro'], ['Negro', 'luxury-elastico-negro-posterior', 'posterior'], ['Azul', 'luxury-elastico-azul'], ['Azul', 'luxury-elastico-azul-posterior', 'posterior'],
+        ['Gris', 'luxury-elastico-gris'], ['Gris', 'luxury-elastico-gris-posterior', 'posterior'], ['Verde salvia', 'luxury-elastico-verde-salvia'], ['Verde salvia', 'luxury-elastico-verde-salvia-posterior', 'posterior'],
+        ['Rosa', 'luxury-elastico-rosa'], ['Rosa', 'luxury-elastico-rosa-posterior', 'posterior']] },
     { id: 'lino-relaxed', cat: 'pantalones', name: 'Pantalón de lino relaxed', line: 'Línea casual · Lino', price: 38, sizes: R(30, 42),
       desc: 'Pantalón de lino de caída relajada y estilo versátil. Una opción fresca para combinar con camisetas, polos o camisas.',
       feats: ['Lino', 'Caída relajada', 'Tallas 30 a 42'],
