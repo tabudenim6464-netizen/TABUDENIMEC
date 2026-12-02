@@ -18,7 +18,7 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
-    'Caqui': '#b9a986', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
+    'Caqui': '#b9a986', 'Azul denim': '#2c3e66', 'Rojo vino': '#8b1a1f', 'Verde petróleo': '#0f5c5c', 'Beige champagne': '#c3b08a', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
     'Khaki / camel': '#b39069', 'Azul claro': '#9db8d6', 'Azul grisáceo': '#7d8ea3', 'Beige / crema': '#e3d8c0', 'Café': '#6b4a33',
     'Verde salvia': '#6f8a69', 'Rosa': '#e7a9b5',
     'Azul marino ': '#1d2945', 'Oliva': '#5f6449', 'Azul petróleo ': '#1f5b70'
@@ -92,6 +92,16 @@ window.TABU_CATALOG = (function () {
       feats: ['Antiarrugas', 'Tela con textura', 'Manga corta'],
       variants: [['Blanco', 'camisa-textura-blanco'], ['Negro', 'camisa-textura-negro'], ['Azul cielo', 'camisa-textura-azul-cielo'], ['Verde salvia', 'camisa-textura-verde-salvia'],
         ['Rosa', 'camisa-textura-rosa'], ['Vino', 'camisa-textura-vino']] },
+
+    { id: 'jean-v2', cat: 'jeans', name: 'Jean Tabu V2', line: 'Denim con carácter', price: null, sizes: R(30, 40), badge: 'Nuevo',
+      desc: 'Jean de estilo urbano en denim azul oscuro, con textura marcada, costuras contrastantes y detalle desgastado en el frente.',
+      feats: ['Detalle desgastado', 'Costuras contrastantes', 'Tallas 30 a 40'],
+      variants: [['Azul denim', 'jean-v2-frontal'], ['Azul denim', 'jean-v2-posterior', 'posterior']] },
+    { id: 'satinada', cat: 'camisas', name: 'Camisa satinada manga larga', line: 'Acabado satinado · Manga larga', price: 35, sizes: SHIRT, contain: true, badge: 'Nuevo',
+      desc: 'Camisa de manga larga con acabado satinado y brillo sofisticado, cuello clásico y puño abotonado. Para ocasiones especiales o para elevar un look casual.',
+      feats: ['Acabado satinado', 'Manga larga', 'Cuello clásico'],
+      variants: [['Blanco', 'satinada-blanco'], ['Rojo vino', 'satinada-rojo-vino'], ['Verde petróleo', 'satinada-verde-petroleo'], ['Verde petróleo', 'satinada-vista-en-modelo-verde-petroleo', 'en modelo'],
+        ['Beige champagne', 'satinada-beige-champagne'], ['Gris grafito', 'satinada-gris-grafito']] },
 
     /* ---------- Catálogo actualizado ---------- */
     { id: 'gurkha', cat: 'pantalones', name: 'Pantalón Gurkha', line: 'Línea luxury · Corte Gurkha', price: 38, sizes: R(30, 42),
