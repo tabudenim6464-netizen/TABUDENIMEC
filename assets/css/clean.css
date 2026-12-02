@@ -183,3 +183,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--ink-2)}
 .share-btn:hover{background:var(--hover);color:var(--ink)}
 .share-btn svg{width:18px;height:18px}
+
+/* Logo (insignia circular + nombre) */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo-mark{width:40px;height:40px;border-radius:50%;flex:none;display:block}
+.logo-word>span{color:var(--muted);font-weight:500;margin-left:.18em}
+.footer .logo-mark{width:56px;height:56px}
+@media (max-width:760px){.logo-mark{width:34px;height:34px}.logo{gap:8px}}
+@media (max-width:360px){.logo-mark{width:30px;height:30px}}
+.logo .logo-word{color:inherit;margin-left:0;font-weight:inherit}.logo .logo-word>span{color:var(--muted);font-weight:500;margin-left:.18em}
+@media (max-width:360px){.header .logo-word{font-size:14px;letter-spacing:.12em}.header .logo{gap:6px}}
