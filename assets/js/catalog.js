@@ -157,6 +157,11 @@ window.TABU_CATALOG = (function () {
 
   ];
 
+  /* Orden de aparición: primero la línea de lino (pantalones y camisas), luego el resto en su orden */
+  var FIRST = ['sastrero-lino', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-relaxed', 'lino-luxury'];
+  P = FIRST.map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean)
+    .concat(P.filter(function (p) { return FIRST.indexOf(p.id) < 0; }));
+
   P.forEach(function (p) {
     p.variants = p.variants.map(function (v) { return { color: v[0], img: v[1], view: v[2] || '', hex: HEX[v[0]] || '#999' }; });
     var seen = {};
