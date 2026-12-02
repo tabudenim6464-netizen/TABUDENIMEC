@@ -178,3 +178,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 @media (max-width:760px){.announce{font-size:12px}.announce p{padding:8px 12px}}
 .buy-info span{color:var(--ink-2)}
 .payment-note{color:var(--ink-2)}
+
+/* Compartir producto (enlace directo) */
+.share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--ink-2)}
+.share-btn:hover{background:var(--hover);color:var(--ink)}
+.share-btn svg{width:18px;height:18px}

@@ -151,6 +151,7 @@
   }
   function closeDialog() {
     var d = openStack.pop(); if (!d) return;
+    if (d.el.id === 'qv') clearLink();
     d.el.hidden = true; if (d.overlay) d.overlay.hidden = true;
     if (!openStack.length) document.body.classList.remove('locked');
     if (d.ret && d.ret.focus && document.contains(d.ret)) d.ret.focus({ preventScroll: true });
@@ -206,6 +207,7 @@
     $$('#qvColors .chip').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.val === color)); });
     $('#qvColorName').textContent = color;
     if (!fromGallery) buildGal(color);
+    if (!qv.hidden) setLink();
   }
   function openQV(id, from, color) {
     var p = byId[id]; if (!p) return; cur = p;
@@ -226,7 +228,37 @@
     buildGal(sel.color);
     openDialog(qv, qvOverlay, from);
     $('.qv-body', qv).scrollTop = 0;
+    setLink();
   }
+
+  /* ---------- Enlace directo a un producto (para enviar al cliente) ----------
+     Formato: …/#producto=gurkha&color=camel  → abre la ficha con ese color */
+  var slug = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  function linkFor(p, color) { return location.origin + location.pathname + '#producto=' + p.id + '&color=' + slug(color); }
+  function setLink() { if (cur && history.replaceState) history.replaceState(null, '', '#producto=' + cur.id + '&color=' + slug(sel.color)); }
+  function clearLink() { if (/^#producto=/.test(location.hash) && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  function openFromLink() {
+    var m = /^#producto=([a-z0-9-]+)(?:&color=([a-z0-9-]+))?/.exec(location.hash); if (!m) return false;
+    var p = byId[m[1]]; if (!p) { while (openStack.length) closeDialog(); clearLink(); return false; }
+    var c = m[2] && p.colors.filter(function (x) { return slug(x.color) === m[2]; })[0];
+    if (state.cat !== 'todos') setCat('todos');
+    var card = $('.pcard[data-id="' + p.id + '"]');
+    if (card) { card.scrollIntoView({ block: 'center' }); if (c) swapCard(card, c.color); }
+    while (openStack.length) closeDialog();
+    openQV(p.id, card ? $('.pcard-title button', card) : null, c ? c.color : null);
+    return true;
+  }
+  window.addEventListener('hashchange', openFromLink);
+  $('#qvShare').addEventListener('click', function () {
+    var url = linkFor(cur, sel.color), title = cur.name + ' · ' + sel.color + ' | TABU DENIM';
+    var copy = function () {
+      var done = function () { toast('Enlace copiado: pégalo en WhatsApp'); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+      function fallback() { var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copia este enlace:', url); } t.remove(); }
+    };
+    if (navigator.share && window.matchMedia('(pointer:coarse)').matches) navigator.share({ title: title, text: title, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); });
+    else copy();
+  });
   $('#qvThumbs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showGal($$('#qvThumbs button').indexOf(b)); });
   $('#qvPrev').addEventListener('click', function () { qvStep(-1); });
   $('#qvNext').addEventListener('click', function () { qvStep(1); });
@@ -445,4 +477,5 @@
   } else reveals.forEach(function (el) { el.classList.add('in'); });
 
   $('#year').textContent = new Date().getFullYear();
+  openFromLink();
 })();
