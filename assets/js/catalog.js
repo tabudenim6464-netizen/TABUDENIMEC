@@ -18,7 +18,10 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
-    'Caqui': '#b9a986', 'Azul denim': '#2c3e66', 'Rojo vino': '#8b1a1f', 'Verde petróleo': '#0f5c5c', 'Beige champagne': '#c3b08a', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
+    'Caqui': '#b9a986',
+    'Rojo': '#c8102e', 'Crema': '#e8dcc4', 'Negro lavado': '#2b2b2d', 'Marfil': '#efe9dc', 'Marrón tierra': '#7a5232', 'Beige arena': '#d2bf9c',
+    'Marfil natural': '#ebe5d6', 'Gris piedra': '#bdb7ae',
+    'Rayas negro/blanco': 'repeating-linear-gradient(90deg,#18181b 0 3px,#fff 3px 6px)', 'Rayas azul/blanco': 'repeating-linear-gradient(90deg,#3b6fd6 0 3px,#fff 3px 6px)', 'Azul denim': '#2c3e66', 'Rojo vino': '#8b1a1f', 'Verde petróleo': '#0f5c5c', 'Beige champagne': '#c3b08a', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
     'Khaki / camel': '#b39069', 'Azul claro': '#9db8d6', 'Azul grisáceo': '#7d8ea3', 'Beige / crema': '#e3d8c0', 'Café': '#6b4a33',
     'Verde salvia': '#6f8a69', 'Rosa': '#e7a9b5',
     'Azul marino ': '#1d2945', 'Oliva': '#5f6449', 'Azul petróleo ': '#1f5b70'
@@ -38,6 +41,42 @@ window.TABU_CATALOG = (function () {
       variants: [['Azul marino', 'nike-cargo-azul-marino'], ['Negro', 'nike-cargo-negro'], ['Beige arena', 'nike-cargo-beige-arena'], ['Verde oliva', 'nike-cargo-verde-oliva'],
         ['Gris oscuro', 'nike-cargo-gris-oscuro'], ['Gris claro', 'nike-cargo-gris-claro'], ['Azul pizarra', 'nike-cargo-azul-pizarra'], ['Azul acero', 'nike-cargo-azul-acero'],
         ['Gris cemento', 'nike-cargo-gris-cemento'], ['Marrón topo', 'nike-cargo-marron-topo']] },
+
+    /* ---------- Catálogo Tabu actualizado (dic. 2026) ---------- */
+    { id: 'shirt-red', cat: 'camisas', name: 'Shirt top red Tabu', line: 'Colección Tabu · Camisa', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa roja de estilo casual con botonadura frontal; la galería muestra modelos de manga larga y corta.',
+      feats: ['Rojo intenso', 'Botonadura frontal', 'Manga larga o corta según modelo'],
+      variants: [['Rojo', 'shirt-red-1'], ['Rojo', 'shirt-red-2', 'modelo 2'], ['Rojo', 'shirt-red-3', 'modelo 3'], ['Rojo', 'shirt-red-4', 'modelo 4'], ['Rojo', 'shirt-red-5', 'modelo 5'], ['Rojo', 'shirt-red-6', 'modelo 6']] },
+    { id: 'essentials-tee', cat: 'camisetas', name: 'ESSENTIALS 3D Logo T-Shirt', line: 'Estilo urbano · Camiseta', price: 33, sizes: ['S', 'M', 'L', 'XL', 'XXL'], contain: true, badge: 'Nuevo',
+      desc: 'Camiseta de corte relajado con logotipo ESSENTIALS al frente y cuello redondo.',
+      feats: ['Corte relajado', 'Logo 3D al frente', 'Tallas S a XXL'],
+      variants: [['Negro', 'essentials-1'], ['Crema', 'essentials-2'], ['Blanco', 'essentials-3']] },
+    { id: 'cargo-elite', cat: 'jeans', name: 'Jean Cargo Élite', line: 'Urban denim · Cargo', price: 35, sizes: R(30, 40), badge: 'Nuevo',
+      desc: 'Jean cargo de corte amplio, lavado oscuro y bolsillos laterales funcionales.',
+      feats: ['Corte amplio', 'Bolsillos cargo', 'Tallas 30 a 40'],
+      variants: [['Negro lavado', 'cargo-elite-1'], ['Negro lavado', 'cargo-elite-2', 'otra vista']] },
+    { id: 'riviera', cat: 'camisas', name: 'Camisa Riviera Stripe', line: 'Colección elegante · Rayas', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga larga con rayas verticales, cuello clásico, bolsillo frontal y acabado refinado.',
+      feats: ['Rayas verticales', 'Manga larga', 'Bolsillo frontal'],
+      variants: [['Rayas negro/blanco', 'camisa-riviera-1'], ['Rayas negro/blanco', 'camisa-riviera-2', 'otra vista'], ['Rayas azul/blanco', 'camisa-riviera-3'], ['Rayas azul/blanco', 'camisa-riviera-4', 'otra vista']] },
+    { id: 'milano', cat: 'pantalones', name: 'Pantalón Sastrero Milano', line: 'Colección elegante · 7 tonos', price: 35, sizes: R(30, 44), badge: 'Nuevo',
+      desc: 'Pantalón de corte recto y acabado elegante, con pretina de pasadores, cierre frontal y bolsillos laterales y posteriores.',
+      feats: ['Corte recto', 'Pretina de pasadores', 'Tallas 30 a 44'],
+      variants: [['Beige', 'sastrero-milano-6'], ['Azul marino', 'sastrero-milano-7'], ['Blanco', 'sastrero-milano-4'], ['Camel', 'sastrero-milano-5'], ['Verde salvia', 'sastrero-milano-2'],
+        ['Celeste', 'sastrero-milano-3'], ['Vino', 'sastrero-milano-1']] },
+    { id: 'verona', cat: 'camisas', name: 'Camisa Verona Signature', line: 'Colección elegante · Manga larga', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga larga con textura geométrica discreta, cuello clásico, botonadura frontal y acabado elegante.',
+      feats: ['Textura geométrica', 'Manga larga', 'Cuello clásico'],
+      variants: [['Marfil natural', 'camisa-verona-signature-1'], ['Beige arena', 'camisa-verona-signature-4'], ['Verde salvia', 'camisa-verona-signature-3'], ['Marrón tierra', 'camisa-verona-signature-2']] },
+    { id: 'urban-flex', cat: 'camisas', name: 'Camisa Táctica Urban Flex', line: 'Colección urbana · Cuello mao', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga corta con cuello mao, botonadura frontal y textura cuadriculada en tela táctica. Moderna, versátil y de look pulido.',
+      feats: ['Cuello mao', 'Tela táctica', 'Manga corta'],
+      variants: [['Negro', 'camisa-tactica-urban-flex-4'], ['Blanco', 'camisa-tactica-urban-flex-2'], ['Azul marino', 'camisa-tactica-urban-flex-3'], ['Gris carbón', 'camisa-tactica-urban-flex-1'],
+        ['Verde oliva', 'camisa-tactica-urban-flex-5'], ['Gris piedra', 'camisa-tactica-urban-flex-6']] },
+    { id: 'lino-evora', cat: 'camisas', name: 'Camisa Lino Évora', line: 'Linen essentials · Manga corta', price: 35, sizes: SHIRT, badge: 'Nuevo',
+      desc: 'Camisa de manga corta en tela lino, con textura geométrica discreta, cuello clásico y botonadura frontal. Fresca, elegante y fácil de combinar.',
+      feats: ['Tela lino', 'Manga corta', 'Textura geométrica'],
+      variants: [['Marfil', 'camisa-lino-evora-1'], ['Beige arena', 'camisa-lino-evora-4'], ['Verde salvia', 'camisa-lino-evora-2'], ['Marrón tierra', 'camisa-lino-evora-3']] },
 
     /* ---------- Nueva colección (catálogo Old Money · Lino Aventure), en orden ---------- */
     { id: 'conjunto-lino', cat: 'conjuntos', name: 'Conjunto Lino Old Money', line: 'Elegancia relajada · Camisa + pantalón', price: 35, badge: 'Nuevo',
@@ -158,7 +197,8 @@ window.TABU_CATALOG = (function () {
   ];
 
   /* Orden de aparición: primero la línea de lino (pantalones y camisas), luego el resto en su orden */
-  var FIRST = ['sastrero-lino', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-relaxed', 'lino-luxury'];
+  var FIRST = ['sastrero-lino', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-evora', 'lino-relaxed', 'lino-luxury',
+    /* luego lo nuevo del catálogo actualizado */ 'milano', 'shirt-red', 'essentials-tee', 'cargo-elite', 'riviera', 'verona', 'urban-flex'];
   P = FIRST.map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean)
     .concat(P.filter(function (p) { return FIRST.indexOf(p.id) < 0; }));
 
@@ -170,6 +210,6 @@ window.TABU_CATALOG = (function () {
 
   return {
     products: P,
-    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['conjuntos', 'Conjuntos'], ['jeans', 'Jeans'], ['camisas', 'Camisas'], ['bermudas', 'Bermudas']]
+    cats: [['todos', 'Todo'], ['best', 'Más vendidos'], ['pantalones', 'Pantalones'], ['conjuntos', 'Conjuntos'], ['jeans', 'Jeans'], ['camisas', 'Camisas'], ['camisetas', 'Camisetas'], ['bermudas', 'Bermudas']]
   };
 })();

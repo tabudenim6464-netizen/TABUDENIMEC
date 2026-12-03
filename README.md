@@ -4,7 +4,7 @@ Landing y catálogo de moda masculina con pedidos por WhatsApp. Sitio estático 
 
 ## Funciones
 - **Tienda centrada en producto**: presentación corta y el catálogo de inmediato, con barra de categorías fija (Todo, Más vendidos, Pantalones, Conjuntos, Jeans, Camisas, Bermudas) y orden por precio o colores.
-- **24 modelos con fotos reales por color**: en cada tarjeta los círculos de color cambian la foto; la ficha abre una galería con todos los colores y vistas.
+- **32 modelos con fotos reales por color**: en cada tarjeta los círculos de color cambian la foto; la ficha abre una galería con todos los colores y vistas.
 - **Enlace directo por producto**: al abrir un producto la dirección cambia a `#producto=<id>&color=<color>`; el botón "Compartir este producto" copia o comparte ese enlace y, al abrirlo, el cliente ve la ficha con ese color.
 - **Bolsa de pedido** con color, talla y cantidad; se envía completa en un solo mensaje de WhatsApp (nombre, ciudad, forma de pago).
 - Cómo comprar, compra con confianza (local en Guayaquil), preguntas frecuentes, modo claro/oscuro.
