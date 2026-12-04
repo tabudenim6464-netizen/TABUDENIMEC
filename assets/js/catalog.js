@@ -121,7 +121,7 @@ window.TABU_CATALOG = (function () {
       variants: [['Beige', 'bermuda-cinturon-beige'], ['Blanco', 'bermuda-cinturon-blanco'], ['Negro', 'bermuda-cinturon-negro'], ['Gris', 'bermuda-cinturon-gris'],
         ['Café oscuro', 'bermuda-cinturon-cafe-oscuro'], ['Verde oliva', 'bermuda-cinturon-verde-oliva']] },
 
-    { id: 'baggy', cat: 'pantalones', name: 'Pantalón Baggy High Italiano', line: 'Estilo urbano · Italian fit', price: null, sizes: R(30, 44), badge: 'Nuevo',
+    { id: 'baggy', cat: 'pantalones', name: 'Pantalón Baggy High Italiano', line: 'Estilo urbano · Italian fit', price: 39.99, sizes: R(30, 44), badge: 'Nuevo',
       desc: 'Fit amplio con caída elegante: pretina con doble botón, cinta frontal decorativa, pinzas delanteras y pretina elástica en la parte posterior.',
       feats: ['Corte baggy de pierna amplia', 'Doble botón y pinzas', 'Elástico trasero'],
       variants: [['Beige claro', 'baggy-beige-claro'], ['Beige claro', 'baggy-detalles', 'detalles'], ['Negro', 'baggy-negro'], ['Blanco', 'baggy-blanco'], ['Azul marino', 'baggy-azul-marino'],
