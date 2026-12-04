@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261204b">
-<link rel="stylesheet" href="assets/css/shop.css?v=20261204b">
-<link rel="stylesheet" href="assets/css/clean.css?v=20261204b">
-<link rel="stylesheet" href="assets/css/xmas.css?v=20261204b">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261204d">
+<link rel="stylesheet" href="assets/css/shop.css?v=20261204d">
+<link rel="stylesheet" href="assets/css/clean.css?v=20261204d">
+<link rel="stylesheet" href="assets/css/xmas.css?v=20261204d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"TABU DENIM",
 "description":"Moda masculina de inspiración Old Money: pantalones de lino, camisas, denim y pantalones tácticos.",
@@ -40,6 +40,7 @@
 </head>
 <body>
 <a class="skip" href="#tienda">Ir a los productos</a>
+<canvas class="snow xmas-only" id="snow" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></symbol>
@@ -73,6 +74,7 @@
 </div>
 
 <header class="header" id="header">
+  <div class="xmas-lights xmas-only" id="xmasLights" aria-hidden="true"></div>
   <div class="header-inner">
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><svg><use href="#i-menu"/></svg></button>
     <a class="logo" href="#inicio" aria-label="TABU DENIM, ir al inicio"><img class="logo-mark" src="assets/img/brand/logo-96.png" srcset="assets/img/brand/logo-96.png 1x, assets/img/brand/logo-192.png 2x" width="40" height="40" alt=""><span class="logo-word">TABU<span>DENIM</span></span></a>
@@ -95,13 +97,11 @@
 
 <!-- INTRO -->
 <section class="intro-band" id="inicio" aria-labelledby="intro-title">
-  <canvas class="snow xmas-only" id="snow" aria-hidden="true"></canvas>
   <div class="wrap intro-inner">
     <p class="xmas-kicker"><svg aria-hidden="true"><use href="#i-star"/></svg>Temporada navideña</p>
     <h1 id="intro-title"><span class="xmas-hide">Moda masculina para vestir bien</span><span class="xmas-only">Esta Navidad, regala estilo</span></h1>
     <p class="intro-lede"><span class="xmas-hide">Pantalones, jeans, camisas y bermudas. Elige color y talla, y recíbelo en todo Ecuador.</span><span class="xmas-only">Pantalones, jeans y camisas para regalar o estrenar. Elige color y talla, y recíbelo en todo Ecuador.</span></p>
   </div>
-  <div class="garland xmas-only" aria-hidden="true"></div>
 </section>
 
 <!-- TIENDA -->
@@ -273,7 +273,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/catalog.js?v=20261204b" defer></script>
-<script src="assets/js/app.js?v=20261204b" defer></script>
+<script src="assets/js/catalog.js?v=20261204d" defer></script>
+<script src="assets/js/app.js?v=20261204d" defer></script>
 </body>
 </html>

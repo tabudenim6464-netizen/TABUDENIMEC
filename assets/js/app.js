@@ -476,22 +476,39 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else reveals.forEach(function (el) { el.classList.add('in'); });
 
-  /* ---------- Nieve navideña (solo en la banda de inicio, liviana) ---------- */
+  /* ---------- Navidad: luces en la cabecera + nieve suave en toda la página ---------- */
   (function () {
-    var cv = $('#snow'); if (!cv || !root.classList.contains('xmas') || reduce) return;
-    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, visible = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function make(n) { flakes = []; for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: .3 + Math.random() * .7, d: Math.random() * 6.28 }); }
-    function tick() {
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath();
-      for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283); }
-      ctx.fill(); raf = visible ? requestAnimationFrame(tick) : 0;
+    if (!root.classList.contains('xmas')) return;
+    // Luces: cable en arcos (SVG) con una bombilla en cada punto bajo
+    var lights = $('#xmasLights');
+    function buildLights() {
+      if (!lights) return;
+      var w = lights.offsetWidth || window.innerWidth, gap = w < 760 ? 36 : 44, n = Math.ceil(w / gap) + 1, d = 'M0 2', html = '';
+      for (var k = 0; k < n; k++) { var x0 = k * gap; d += ' Q' + (x0 + gap / 2) + ' 14 ' + (x0 + gap) + ' 2'; html += '<span class="bulb" style="left:' + (x0 + gap / 2) + 'px;--dl:' + ((k * 0.37) % 2.8).toFixed(2) + 's"></span>'; }
+      lights.innerHTML = '<svg aria-hidden="true" preserveAspectRatio="none"><path d="' + d + '"/></svg>' + html;
     }
-    size(); make(window.innerWidth < 760 ? 28 : 60); tick();
-    window.addEventListener('resize', function () { size(); make(window.innerWidth < 760 ? 28 : 60); });
-    // pausar cuando la banda no se ve o la pestaña está oculta (ahorra batería)
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(cv);
-    document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && !raf) raf = requestAnimationFrame(tick); });
+    buildLights();
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildLights, 150); });
+
+    // Nieve: pocos copos, pequeños y translúcidos; pausa si la pestaña no está visible
+    var cv = $('#snow'); if (!cv || reduce) return;
+    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function make() { var n = W < 760 ? 24 : 50; flakes = []; for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.3, s: .25 + Math.random() * .55, d: Math.random() * 6.28, a: .35 + Math.random() * .35 }); }
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      var dark = root.getAttribute('data-theme') === 'dark';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.s; f.d += .008; f.x += Math.sin(f.d) * .35;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.fillStyle = dark ? 'rgba(255,255,255,' + f.a + ')' : 'rgba(148,163,184,' + f.a + ')';
+        ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    size(); make(); tick();
+    window.addEventListener('resize', function () { size(); make(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(tick); });
   })();
 
   $('#year').textContent = new Date().getFullYear();

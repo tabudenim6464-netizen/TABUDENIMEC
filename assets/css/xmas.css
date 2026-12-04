@@ -1,38 +1,40 @@
 /* =========================================================
    Temporada navideña — se activa sola del 1 de diciembre al
    6 de enero (clase .xmas en <html>, ver script en <head>).
-   Para desactivarla antes: quitar la clase o este archivo.
+   Estilo: nieve suave en toda la página + luces en la cabecera.
    ========================================================= */
 .xmas-only{display:none}
 .xmas .xmas-only{display:revert}
-.xmas .xmas-hide{display:none}
+.xmas .xmas-hide,.xmas .announce p.xmas-hide{display:none}
 
 /* Aviso superior en rojo navidad */
 .xmas .announce,:root[data-theme="dark"].xmas .announce{background:#991b1b;color:#fff}
 .xmas .announce p{display:flex;align-items:center;justify-content:center;gap:8px}
 .xmas .announce svg{width:15px;height:15px;flex:none;stroke:#fde68a;fill:none}
 
-/* Banda de inicio: verde pino con nieve */
-.xmas .intro-band{position:relative;overflow:hidden;background:linear-gradient(160deg,#0f2a1f 0%,#14532d 100%);color:#fff;border-bottom:0}
-.xmas .intro-band h1{color:#fff;position:relative;z-index:1}
-.xmas .intro-band .intro-lede{color:#d1fae5;position:relative;z-index:1}
-.xmas .intro-inner{position:relative;z-index:1;padding-bottom:clamp(40px,5vw,60px)}
-.xmas-kicker{position:relative;z-index:1;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fde68a}
-.xmas .xmas-kicker{display:inline-flex}
-.xmas-kicker svg{width:16px;height:16px;stroke:#fde68a;fill:none}
-.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-
-/* Guirnalda de esferas en el borde inferior de la banda */
-.garland{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(circle at 50% 70%,#dc2626 0 6px,transparent 6.5px) 0 0/60px 34px repeat-x,
-    radial-gradient(circle at 50% 55%,#fbbf24 0 5px,transparent 5.5px) 30px 0/60px 34px repeat-x;
-}
-.garland::before{content:"";position:absolute;left:0;right:0;top:8px;height:14px;
-  background:radial-gradient(ellipse at 50% 0,transparent 0 13px,rgba(255,255,255,.55) 13px 14px,transparent 14.5px) 0 0/30px 14px repeat-x}
-
-@media (max-width:760px){.xmas .announce p{gap:6px}.garland{height:28px;background-size:48px 28px,48px 28px;background-position:0 0,24px 0}}
-@media (prefers-reduced-motion:reduce){.snow{display:none}}
+/* Intro limpia con acento rojo */
 .xmas-kicker{display:none}
-.xmas .announce p.xmas-hide{display:none}
-.xmas .xmas-kicker{display:inline-flex}
+.xmas .xmas-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b91c1c}
+:root[data-theme="dark"].xmas .xmas-kicker{color:#fca5a5}
+.xmas-kicker svg{width:16px;height:16px;stroke:currentColor;fill:none}
+
+/* Nieve: lienzo fijo sobre la página, sin bloquear clics */
+.snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35}
+
+/* Luces navideñas colgando del borde superior de la cabecera */
+.xmas .header{position:sticky}
+.xmas-lights{position:absolute;left:0;right:0;top:0;height:24px;pointer-events:none;z-index:2;overflow:hidden}
+.xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:16px;overflow:visible}
+.xmas-lights path{fill:none;stroke:#52525b;stroke-width:1.4}
+:root[data-theme="dark"] .xmas-lights path{stroke:#a1a1aa}
+.bulb{position:absolute;top:8px;width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--b);
+  box-shadow:0 0 6px 1px var(--b),0 0 14px 2px color-mix(in srgb,var(--b) 45%,transparent);animation:twinkle 2.8s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.bulb::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3f3f46}
+.bulb:nth-child(4n+1){--b:#fbbf24}
+.bulb:nth-child(4n+2){--b:#ef4444}
+.bulb:nth-child(4n+3){--b:#22c55e}
+.bulb:nth-child(4n+4){--b:#fde68a}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45;box-shadow:0 0 2px 0 var(--b)}}
+
+@media (max-width:760px){.xmas .announce p{gap:6px}.xmas-lights{--gap:36px}.bulb{width:6px;height:10px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.bulb{animation:none}}
