@@ -29,11 +29,6 @@ window.TABU_CATALOG = (function () {
 
   var P = [
     /* ---------- Más vendidos (según WhatsApp de anuncios Meta, nov. 2026) ---------- */
-    { id: 'sastrero-lino', cat: 'pantalones', name: 'Pantalón sastrero de lino', line: 'Old Money tailoring', price: 39.99, sizes: R(30, 44),
-      badge: 'Más vendido', best: 1,
-      desc: 'Pantalón sastrero en tela de lino: fresco, con pinzas y una caída elegante. El estilo perfecto a la hora de vestir.',
-      feats: ['Tela de lino', 'Corte sastre con pinzas', 'Tallas 30 a 44'],
-      variants: [['Beige', 'editorial-balcon'], ['Beige', 'editorial-piedra', 'look']] },
     { id: 'cargo', cat: 'pantalones', name: 'Pantalón táctico cargo', line: 'Línea urbana · Cargo', price: 38, sizes: R(30, 38),
       badge: 'Más pedido', best: 2,
       desc: 'Pantalón de estilo táctico cargo, con bolsillos laterales y silueta recta. Urbano y funcional para looks casuales y deportivos.',
@@ -197,7 +192,7 @@ window.TABU_CATALOG = (function () {
   ];
 
   /* Orden de aparición: primero la línea de lino (pantalones y camisas), luego el resto en su orden */
-  var FIRST = ['baggy', 'sastrero-lino', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-evora', 'lino-relaxed', 'lino-luxury',
+  var FIRST = ['baggy', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-evora', 'lino-relaxed', 'lino-luxury',
     /* luego lo nuevo del catálogo actualizado */ 'milano', 'shirt-red', 'essentials-tee', 'cargo-elite', 'riviera', 'verona', 'urban-flex'];
   P = FIRST.map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean)
     .concat(P.filter(function (p) { return FIRST.indexOf(p.id) < 0; }));
