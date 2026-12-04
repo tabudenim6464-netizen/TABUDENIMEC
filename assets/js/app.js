@@ -490,25 +490,44 @@
     buildLights();
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildLights, 150); });
 
-    // Nieve: pocos copos, pequeños y translúcidos; pausa si la pestaña no está visible
-    var cv = $('#snow'); if (!cv || reduce) return;
-    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function make() { var n = W < 760 ? 24 : 50; flakes = []; for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.3, s: .25 + Math.random() * .55, d: Math.random() * 6.28, a: .35 + Math.random() * .35 }); }
-    function tick() {
-      ctx.clearRect(0, 0, W, H);
-      var dark = root.getAttribute('data-theme') === 'dark';
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i]; f.y += f.s; f.d += .008; f.x += Math.sin(f.d) * .35;
-        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-        ctx.beginPath(); ctx.fillStyle = dark ? 'rgba(255,255,255,' + f.a + ')' : 'rgba(148,163,184,' + f.a + ')';
-        ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      }
-      raf = requestAnimationFrame(tick);
+    // Nieve visible: copos de varios tamaños con brillo suave (sprites pre-dibujados = rápido)
+    var cv = $('#snow'), btn = $('#snowToggle'); if (!cv) return;
+    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), wind = 0, t = 0;
+    var on = true; try { on = localStorage.getItem('tabu-snow') !== 'off'; } catch (e) {}
+    if (reduce) on = false;
+    function sprite(dark) {
+      var c = document.createElement('canvas'), z = 64; c.width = c.height = z; var g = c.getContext('2d');
+      var r = g.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2);
+      if (dark) { r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.85)'); r.addColorStop(1, 'rgba(255,255,255,0)'); }
+      else { r.addColorStop(0, 'rgba(148,163,184,.95)'); r.addColorStop(.45, 'rgba(148,163,184,.8)'); r.addColorStop(1, 'rgba(148,163,184,0)'); }
+      g.fillStyle = r; g.beginPath(); g.arc(z / 2, z / 2, z / 2, 0, 6.283); g.fill(); return c;
     }
-    size(); make(); tick();
-    window.addEventListener('resize', function () { size(); make(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(tick); });
+    var spLight = sprite(false), spDark = sprite(true);
+    function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function flake(y) { var r = Math.random(), big = r > .85; return { x: Math.random() * W, y: y, r: big ? 3.5 + Math.random() * 2.5 : 1.5 + Math.random() * 2.2, s: (big ? .7 : .35) + Math.random() * .8, d: Math.random() * 6.28, sw: .4 + Math.random() * .8, a: .6 + Math.random() * .4 }; }
+    function make() { var n = W < 760 ? 50 : 110; flakes = []; for (var i = 0; i < n; i++) flakes.push(flake(Math.random() * H)); }
+    function tick() {
+      ctx.clearRect(0, 0, W, H); t += .004; wind = Math.sin(t) * .4;
+      var sp = root.getAttribute('data-theme') === 'dark' ? spDark : spLight;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * f.sw + wind;
+        if (f.y > H + 8) { flakes[i] = flake(-8); continue; }
+        if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
+        var dsz = f.r * 2.6; ctx.globalAlpha = f.a; ctx.drawImage(sp, f.x - dsz / 2, f.y - dsz / 2, dsz, dsz);
+      }
+      ctx.globalAlpha = 1; raf = requestAnimationFrame(tick);
+    }
+    function start() { if (raf) return; cv.style.display = ''; size(); make(); raf = requestAnimationFrame(tick); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
+    function setOn(v, save) {
+      on = v; if (on) start(); else stop();
+      if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', 'Nieve: ' + (on ? 'activada' : 'desactivada')); }
+      if (save) { try { localStorage.setItem('tabu-snow', on ? 'on' : 'off'); } catch (e) {} }
+    }
+    if (btn) btn.addEventListener('click', function () { setOn(!on, true); });
+    setOn(on, false);
+    window.addEventListener('resize', function () { if (on) { size(); make(); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (on && !raf) raf = requestAnimationFrame(tick); });
   })();
 
   $('#year').textContent = new Date().getFullYear();
