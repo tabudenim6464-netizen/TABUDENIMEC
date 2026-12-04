@@ -490,34 +490,60 @@
     buildLights();
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildLights, 150); });
 
-    // Nieve visible: copos de varios tamaños con brillo suave (sprites pre-dibujados = rápido)
+    // Nieve natural: 3 capas de profundidad, viento con ráfagas suaves, movimiento por tiempo real (fluido a 60/120 Hz)
     var cv = $('#snow'), btn = $('#snowToggle'); if (!cv) return;
-    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), wind = 0, t = 0;
+    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, raf = 0, last = 0, T = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var on = true; try { on = localStorage.getItem('tabu-snow') !== 'off'; } catch (e) {}
     if (reduce) on = false;
     function sprite(dark) {
       var c = document.createElement('canvas'), z = 64; c.width = c.height = z; var g = c.getContext('2d');
       var r = g.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2);
-      if (dark) { r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.85)'); r.addColorStop(1, 'rgba(255,255,255,0)'); }
-      else { r.addColorStop(0, 'rgba(148,163,184,.95)'); r.addColorStop(.45, 'rgba(148,163,184,.8)'); r.addColorStop(1, 'rgba(148,163,184,0)'); }
+      if (dark) { r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.9)'); r.addColorStop(.7, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); }
+      else { r.addColorStop(0, 'rgba(148,163,184,.95)'); r.addColorStop(.4, 'rgba(148,163,184,.8)'); r.addColorStop(.75, 'rgba(148,163,184,.3)'); r.addColorStop(1, 'rgba(148,163,184,0)'); }
       g.fillStyle = r; g.beginPath(); g.arc(z / 2, z / 2, z / 2, 0, 6.283); g.fill(); return c;
     }
     var spLight = sprite(false), spDark = sprite(true);
-    function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function flake(y) { var r = Math.random(), big = r > .85; return { x: Math.random() * W, y: y, r: big ? 3.5 + Math.random() * 2.5 : 1.5 + Math.random() * 2.2, s: (big ? .7 : .35) + Math.random() * .8, d: Math.random() * 6.28, sw: .4 + Math.random() * .8, a: .6 + Math.random() * .4 }; }
-    function make() { var n = W < 760 ? 50 : 110; flakes = []; for (var i = 0; i < n; i++) flakes.push(flake(Math.random() * H)); }
-    function tick() {
-      ctx.clearRect(0, 0, W, H); t += .004; wind = Math.sin(t) * .4;
-      var sp = root.getAttribute('data-theme') === 'dark' ? spDark : spLight;
+    // capas: lejos (pequeña, lenta, tenue) → cerca (grande, rápida)
+    var LAYERS = [
+      { share: .5, r: [0.8, 1.6], v: [18, 30], a: [.35, .55], sway: [6, 14] },
+      { share: .35, r: [1.6, 2.8], v: [30, 48], a: [.55, .8], sway: [10, 22] },
+      { share: .15, r: [2.8, 4.6], v: [48, 72], a: [.7, .95], sway: [14, 30] }
+    ];
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    function flake(L, y) {
+      var l = LAYERS[L];
+      return { L: L, x: Math.random() * W, y: y, r: rnd(l.r[0], l.r[1]), vy: rnd(l.v[0], l.v[1]), a: rnd(l.a[0], l.a[1]),
+        amp: rnd(l.sway[0], l.sway[1]), f: rnd(.25, .7), ph: Math.random() * 6.283, vx: 0, depth: (L + 1) / 3 };
+    }
+    function make() {
+      var n = W < 760 ? 60 : 130; flakes = [];
+      LAYERS.forEach(function (l, L) { for (var k = 0; k < Math.round(n * l.share); k++) flakes.push(flake(L, Math.random() * H)); });
+    }
+    // viento: suma de senos lentos = ráfagas suaves e irregulares (px/s)
+    function wind(t) { return 14 * Math.sin(t * .11) + 9 * Math.sin(t * .27 + 1.3) + 5 * Math.sin(t * .63 + 2.1); }
+    function size(keep) {
+      var nw = window.innerWidth, nh = window.innerHeight;
+      if (keep && W) { var sx = nw / W; flakes.forEach(function (f) { f.x *= sx; }); }  // no reiniciar al mostrar/ocultar la barra del navegador
+      W = nw; H = nh; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function tick(now) {
+      if (!last) last = now;
+      var dt = Math.min((now - last) / 1000, .05); last = now; T += dt;
+      ctx.clearRect(0, 0, W, H);
+      var sp = root.getAttribute('data-theme') === 'dark' ? spDark : spLight, w = wind(T);
       for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * f.sw + wind;
-        if (f.y > H + 8) { flakes[i] = flake(-8); continue; }
-        if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
-        var dsz = f.r * 2.6; ctx.globalAlpha = f.a; ctx.drawImage(sp, f.x - dsz / 2, f.y - dsz / 2, dsz, dsz);
+        var f = flakes[i];
+        f.vx += (w * f.depth - f.vx) * Math.min(1, dt * 1.5);                       // inercia: siguen al viento con retraso
+        f.ph += f.f * dt * 6.283;
+        f.x += (f.vx + Math.cos(f.ph) * f.amp * f.f * 6.283 * .35) * dt;            // vaivén propio de cada copo
+        f.y += f.vy * dt * (1 + .08 * Math.sin(f.ph * .5));                          // leve variación de velocidad
+        if (f.y > H + 10) { flakes[i] = flake(f.L, -10 - Math.random() * 40); continue; }
+        if (f.x > W + 10) f.x = -10; else if (f.x < -10) f.x = W + 10;
+        var d = f.r * 2.8; ctx.globalAlpha = f.a; ctx.drawImage(sp, f.x - d / 2, f.y - d / 2, d, d);
       }
       ctx.globalAlpha = 1; raf = requestAnimationFrame(tick);
     }
-    function start() { if (raf) return; cv.style.display = ''; size(); make(); raf = requestAnimationFrame(tick); }
+    function start() { if (raf) return; cv.style.display = ''; size(false); make(); last = 0; raf = requestAnimationFrame(tick); }
     function stop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
     function setOn(v, save) {
       on = v; if (on) start(); else stop();
@@ -526,8 +552,8 @@
     }
     if (btn) btn.addEventListener('click', function () { setOn(!on, true); });
     setOn(on, false);
-    window.addEventListener('resize', function () { if (on) { size(); make(); } });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (on && !raf) raf = requestAnimationFrame(tick); });
+    var rzT; window.addEventListener('resize', function () { if (!on) return; clearTimeout(rzT); rzT = setTimeout(function () { size(true); }, 100); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); } });
   })();
 
   $('#year').textContent = new Date().getFullYear();
