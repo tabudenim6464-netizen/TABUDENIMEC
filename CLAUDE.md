@@ -1,6 +1,6 @@
 # TABU DENIM — instrucciones para Claude
 
-Tienda estática (HTML/CSS/JS sin build) publicada con GitHub Pages desde la rama `main`.
+Tienda estática (HTML/CSS/JS sin build). Web principal en Vercel (https://tabudenim-pi.vercel.app/, se publica sola con cada push a `main`); respaldo en GitHub Pages.
 
 - **Diseño/UI:** usa siempre la skill `ui-ux-pro-max` instalada en `.claude/skills/ui-ux-pro-max`. Antes de cambiar estilos lee `design-system/tabu-denim/MASTER.md` y respeta sus tokens (no colores sueltos en componentes).
 - **Productos, precios, tallas y colores:** `assets/js/catalog.js`. Las fotos van en `assets/img/p/<archivo>.webp` y su versión `<archivo>-sm.webp` (560px de ancho).

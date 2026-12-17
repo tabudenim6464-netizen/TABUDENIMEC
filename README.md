@@ -25,9 +25,10 @@ Todo está en `assets/js/catalog.js`. Cada producto tiene `name`, `price` (`null
 ## Diseño
 Sistema generado con UI UX Pro Max: estilo editorial de lujo; paleta marfil, tinta, verde bosque y latón; tipografías Cormorant (títulos) y Montserrat (texto).
 
-## Publicar con GitHub Pages
-**Settings → Pages → Deploy from a branch**, rama **main**, carpeta **/(root)**.
-URL: https://tabudenim6464-netizen.github.io/TABUDENIMEC/
+## Publicación
+- **Web principal (clientes): https://tabudenim-pi.vercel.app/** — proyecto "tabudenim" en Vercel, conectado a este repositorio: cada push a `main` se publica solo.
+- Copia de respaldo en GitHub Pages: https://tabudenim6464-netizen.github.io/TABUDENIMEC/
+- Netlify ya no se usa.
 
 ## Antes de lanzar anuncios
 Las imágenes editoriales son inspiracionales: verifica que cada foto represente el producto disponible y confirma precios, tallas y stock. Configura Meta Pixel y política de privacidad cuando corresponda.
