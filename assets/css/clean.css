@@ -193,3 +193,18 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 @media (max-width:360px){.logo-mark{width:30px;height:30px}}
 .logo .logo-word{color:inherit;margin-left:0;font-weight:inherit}.logo .logo-word>span{color:var(--muted);font-weight:500;margin-left:.18em}
 @media (max-width:360px){.header .logo-word{font-size:14px;letter-spacing:.12em}.header .logo{gap:6px}}
+
+/* Ubicación del local en el inicio */
+.store-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:14px;color:var(--ink-2)}
+.sl-place{display:inline-flex;align-items:center;gap:8px}
+.sl-place svg{width:18px;height:18px;flex:none;stroke:var(--ink)}
+.sl-place strong{font-weight:600;color:var(--ink)}
+.sl-info{color:var(--ink-2)}
+.sl-map{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;font-weight:600;color:var(--ink);transition:border-color .2s,background-color .2s}
+.sl-map:hover{border-color:var(--ink);background:var(--hover)}
+.sl-map svg{width:15px;height:15px}
+@media (max-width:760px){
+  .store-line{display:grid;grid-template-columns:1fr;gap:4px;font-size:14px;margin-top:14px}
+  .sl-info{padding-left:26px}
+  .sl-map{justify-self:start;margin-top:6px;min-height:44px}
+}
