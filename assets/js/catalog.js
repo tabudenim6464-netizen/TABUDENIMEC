@@ -137,7 +137,7 @@ window.TABU_CATALOG = (function () {
       variants: [['Blanco', 'satinada-blanco'], ['Rojo vino', 'satinada-rojo-vino'], ['Verde petróleo', 'satinada-verde-petroleo'], ['Verde petróleo', 'satinada-vista-en-modelo-verde-petroleo', 'en modelo'],
         ['Beige champagne', 'satinada-beige-champagne'], ['Gris grafito', 'satinada-gris-grafito']] },
 
-    { id: 'recto', cat: 'pantalones', name: 'Pantalón de vestir corte recto', line: 'Colección esencial · Pinzas delanteras', price: null, sizes: R(30, 42), badge: 'Nuevo',
+    { id: 'recto', cat: 'pantalones', name: 'Pantalón de vestir corte recto', line: 'Colección esencial · Pinzas delanteras', price: 35, sizes: R(30, 42), badge: 'Nuevo',
       desc: 'Pantalón de vestir de inspiración clásica, con pinzas delanteras y silueta recta de caída elegante. Versátil para combinar con camisa, polo o prendas casuales.',
       feats: ['Corte recto', 'Pinzas delanteras', 'Look formal o casual'],
       variants: [['Beige claro', 'recto-beige'], ['Beige claro', 'recto-beige-yate', 'look'], ['Café', 'recto-colores'], ['Blanco', 'recto-colores'], ['Negro', 'recto-colores-doblados'],
