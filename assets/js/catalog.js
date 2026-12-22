@@ -18,7 +18,7 @@ window.TABU_CATALOG = (function () {
     'Gris perla': '#c6c6c2', 'Marrón chocolate': '#4e3326', 'Verde oscuro': '#2f4234', 'Azul pizarra': '#5d6f8a',
     'Gris oscuro': '#545454', 'Gris cemento': '#8c8a84', 'Marrón topo': '#6b5d50', 'Camel claro': '#b88a5e',
     'Vinotinto': '#6e1b2a', 'Rosa pastel': '#f1c6d6', 'Azul': '#3f6aa3', 'Gris carbón': '#3a3a3c', 'Marrón': '#6b4a33',
-    'Caqui': '#b9a986',
+    'Caqui': '#b9a986', 'Arena / camel': '#c9a77c',
     'Rojo': '#c8102e', 'Crema': '#e8dcc4', 'Negro lavado': '#2b2b2d', 'Marfil': '#efe9dc', 'Marrón tierra': '#7a5232', 'Beige arena': '#d2bf9c',
     'Marfil natural': '#ebe5d6', 'Gris piedra': '#bdb7ae',
     'Rayas negro/blanco': 'repeating-linear-gradient(90deg,#18181b 0 3px,#fff 3px 6px)', 'Rayas azul/blanco': 'repeating-linear-gradient(90deg,#3b6fd6 0 3px,#fff 3px 6px)', 'Azul denim': '#2c3e66', 'Rojo vino': '#8b1a1f', 'Verde petróleo': '#0f5c5c', 'Beige champagne': '#c3b08a', 'Beige claro': '#ddd2bd', 'Chocolate': '#4e3326', 'Vino': '#6e1b2a', 'Lino claro': '#e6dfd0', 'Verde olivo': '#5f6449', 'Arena': '#cdbb9c', 'Azul cielo': '#a9c8ec',
@@ -137,6 +137,12 @@ window.TABU_CATALOG = (function () {
       variants: [['Blanco', 'satinada-blanco'], ['Rojo vino', 'satinada-rojo-vino'], ['Verde petróleo', 'satinada-verde-petroleo'], ['Verde petróleo', 'satinada-vista-en-modelo-verde-petroleo', 'en modelo'],
         ['Beige champagne', 'satinada-beige-champagne'], ['Gris grafito', 'satinada-gris-grafito']] },
 
+    { id: 'recto', cat: 'pantalones', name: 'Pantalón de vestir corte recto', line: 'Colección esencial · Pinzas delanteras', price: null, sizes: R(30, 42), badge: 'Nuevo',
+      desc: 'Pantalón de vestir de inspiración clásica, con pinzas delanteras y silueta recta de caída elegante. Versátil para combinar con camisa, polo o prendas casuales.',
+      feats: ['Corte recto', 'Pinzas delanteras', 'Look formal o casual'],
+      variants: [['Beige claro', 'recto-beige'], ['Beige claro', 'recto-beige-yate', 'look'], ['Café', 'recto-colores'], ['Blanco', 'recto-colores'], ['Negro', 'recto-colores-doblados'],
+        ['Arena / camel', 'recto-colores'], ['Verde oliva', 'recto-colores'], ['Marfil', 'recto-colores'], ['Azul grisáceo', 'recto-colores']] },
+
     /* ---------- Catálogo actualizado ---------- */
     { id: 'gurkha', cat: 'pantalones', name: 'Pantalón Gurkha', line: 'Línea luxury · Corte Gurkha', price: 38, sizes: R(30, 42),
       desc: 'Pantalón Gurkha de estilo clásico, con cintura alta, pinzas delanteras y ajuste lateral. Una pieza elegante para elevar tus combinaciones.',
@@ -192,7 +198,7 @@ window.TABU_CATALOG = (function () {
   ];
 
   /* Orden de aparición: primero la línea de lino (pantalones y camisas), luego el resto en su orden */
-  var FIRST = ['baggy', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-evora', 'lino-relaxed', 'lino-luxury',
+  var FIRST = ['baggy', 'conjunto-lino', 'lino-aventure', 'camisa-lino', 'lino-evora', 'lino-relaxed', 'lino-luxury', 'recto',
     /* luego lo nuevo del catálogo actualizado */ 'milano', 'shirt-red', 'essentials-tee', 'cargo-elite', 'riviera', 'verona', 'urban-flex'];
   P = FIRST.map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean)
     .concat(P.filter(function (p) { return FIRST.indexOf(p.id) < 0; }));

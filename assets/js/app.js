@@ -183,22 +183,26 @@
     // fotos del color elegido primero (frontal + otras vistas), luego el resto
     var mine = p.variants.filter(function (v) { return v.color === color; });
     var rest = p.variants.filter(function (v) { return v.color !== color; });
-    return mine.concat(rest);
+    // una foto compartida por varios colores aparece una sola vez y no cambia el color elegido
+    var uses = {}, seenImg = {};
+    p.variants.forEach(function (v) { uses[v.img] = (uses[v.img] || 0) + 1; });
+    return mine.concat(rest).filter(function (v) { if (seenImg[v.img]) return false; seenImg[v.img] = 1; return true; })
+      .map(function (v) { return uses[v.img] > 1 ? { color: v.color, img: v.img, view: v.view, hex: v.hex, shared: true } : v; });
   }
   function showGal(i) {
     gIdx = (i + gal.length) % gal.length;
     var v = gal[gIdx], m = $('#qvImg');
-    m.src = img(v.img); m.alt = cur.name + ' · ' + v.color + (v.view ? ' (' + v.view + ')' : '');
+    m.src = img(v.img); m.alt = cur.name + ' · ' + (v.shared ? 'varios colores' : v.color) + (v.view ? ' (' + v.view + ')' : '');
     $$('#qvThumbs button').forEach(function (b, k) { b.setAttribute('aria-current', String(k === gIdx)); });
     var t = $$('#qvThumbs button')[gIdx]; if (t) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#qvCount').textContent = (gIdx + 1) + ' / ' + gal.length;
-    if (!v.view && v.color !== sel.color) setColor(v.color, true);
+    if (!v.view && !v.shared && v.color !== sel.color) setColor(v.color, true);
   }
   function qvStep(d) { showGal(gIdx + d); }
   function buildGal(color, keepIdx) {
     gal = galleryFor(cur, color);
     $('#qvThumbs').innerHTML = gal.map(function (v, k) {
-      return '<button type="button" aria-label="Foto ' + (k + 1) + ': ' + esc(v.color) + (v.view ? ' ' + esc(v.view) : '') + '"><img src="' + img(v.img, true) + '" alt="" loading="lazy" width="80" height="106"></button>';
+      return '<button type="button" aria-label="Foto ' + (k + 1) + ': ' + (v.shared ? 'varios colores' : esc(v.color)) + (v.view ? ' ' + esc(v.view) : '') + '"><img src="' + img(v.img, true) + '" alt="" loading="lazy" width="80" height="106"></button>';
     }).join('');
     showGal(keepIdx || 0);
   }
